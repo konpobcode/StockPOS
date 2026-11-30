@@ -262,12 +262,13 @@ td.key { white-space: nowrap; font-weight: 600; }
 
   <h2><span class="no">2.2</span>แตกไฟล์ zip ก่อน (สำคัญ)</h2>
   <ol class="steps">
-    <li>คลิกขวาที่ไฟล์ <span class="file">StockPOS-v0.1.1.zip</span> แล้วเลือก <b>Extract All…</b> (แยกไฟล์ทั้งหมด)</li>
+    <li>คลิกขวาที่ไฟล์ <span class="file">StockPOS-v0.1.1.zip</span> เลือก <b>Properties</b> (คุณสมบัติ) ติ๊กช่อง <b>Unblock</b> (เลิกบล็อก) ที่อยู่ด้านล่าง แล้วกด <b>OK</b> (ถ้าไม่มีช่องนี้ ข้ามไปขั้นต่อไปได้เลย)</li>
+    <li>คลิกขวาที่ไฟล์ <span class="file">StockPOS-v0.1.1.zip</span> อีกครั้ง แล้วเลือก <b>Extract All…</b> (แยกไฟล์ทั้งหมด)</li>
     <li>เลือกที่เก็บแบบถาวร เช่น ไดรฟ์ <span class="file">C:\</span> หรือ <span class="file">D:\</span> แล้วกด <b>Extract</b> (แยกไฟล์)</li>
     <li>จะได้โฟลเดอร์ <span class="file">StockPOS-v0.1.1</span> ข้างในมีโฟลเดอร์ <span class="file">1-Windows-Program</span> และ <span class="file">2-Source-Code</span></li>
   </ol>
   <div class="danger"><b>อย่าเปิดโปรแกรมจากในไฟล์ zip โดยตรง</b><p>ถ้าดับเบิลคลิกเข้าไปในไฟล์ zip แล้วเปิดโปรแกรมเลย Windows จะเปิดจากโฟลเดอร์ชั่วคราว ข้อมูลร้านอาจหายเมื่อปิดเครื่อง และอย่าเก็บไว้ในโฟลเดอร์ Downloads ที่มักถูกลบทิ้ง</p></div>
-  <div class="tip"><b>ลดหน้าต่างเตือนของ Windows</b><p>ถ้าได้ไฟล์ zip มาจากอินเทอร์เน็ต ก่อนแตกไฟล์ให้คลิกขวาที่ zip เลือก <b>Properties</b> (คุณสมบัติ) ติ๊กช่อง <b>Unblock</b> (เลิกบล็อก) ด้านล่าง แล้วกด OK</p></div>
+  <div class="tip"><b>ทำไมต้องติ๊ก Unblock</b><p>Windows ติดป้าย "มาจากอินเทอร์เน็ต" ให้ไฟล์ที่โหลดมา และไฟล์ที่แตกออกจาก zip ก็ติดป้ายนี้ไปด้วย ถ้าติ๊ก Unblock ก่อนแตกไฟล์ หน้าต่างเตือนจะน้อยลง และเครื่องที่เปิด Smart App Control จะไม่บล็อกไฟล์ <span class="file">start.bat</span> ของวิธีที่ 2</p></div>
 
   <h2><span class="no">2.3</span>วิธีที่ 1: เปิดด้วย stock-pos.exe (ง่ายที่สุด)</h2>
   <ol class="steps">
@@ -281,7 +282,7 @@ td.key { white-space: nowrap; font-weight: 600; }
   </div>
   <p class="ss-cap">ภาพจำลองหน้าต่างเตือนของ Windows: กด More info (ซ้าย) แล้วกด Run anyway (ขวา) ถ้า Windows เป็นภาษาไทย ปุ่มจะเป็นคำแปลภาษาไทย</p>
   <div class="info"><b>ทำไม Windows เตือน</b><p>โปรแกรมนี้ยังไม่มี "ลายเซ็นดิจิทัล" ซึ่งเป็นใบรับรองที่ต้องซื้อรายปี Windows จึงเตือนโปรแกรมที่ไม่รู้จักไว้ก่อน ไม่ได้แปลว่ามีไวรัส (ให้ใช้ไฟล์ที่ได้จากผู้แจกโดยตรงเท่านั้น)</p></div>
-  <div class="warn"><b>ถ้า Windows ไม่ยอมให้เปิดเลย</b><p>บางเครื่องเปิดระบบ Smart App Control ไว้ จะบล็อกทันทีโดยไม่มีปุ่ม Run anyway ให้ใช้วิธีที่ 2 แทน</p></div>
+  <div class="warn"><b>ถ้า Windows ไม่ยอมให้เปิดเลย</b><p>บางเครื่องเปิดระบบ Smart App Control ไว้ จะขึ้นว่า <b>Smart App Control blocked an app that may be unsafe</b> และบล็อกทันทีโดยไม่มีปุ่ม Run anyway ให้ใช้วิธีที่ 2 แทน</p></div>
 
   <h2><span class="no">2.4</span>วิธีที่ 2: เปิดด้วย Bun (เมื่อวิธีที่ 1 ถูกบล็อก)</h2>
   <p>Bun เป็นโปรแกรมฟรีที่ใช้รัน Stock POS ติดตั้งครั้งเดียวก็พอ</p>
@@ -292,6 +293,7 @@ td.key { white-space: nowrap; font-weight: 600; }
     <li>เปิดโฟลเดอร์ <span class="file">2-Source-Code</span> แล้วดับเบิลคลิก <span class="file">start.bat</span></li>
     <li>ครั้งแรกโปรแกรมจะดาวน์โหลดไฟล์ที่จำเป็น (ต้องต่ออินเทอร์เน็ต ใช้เวลาประมาณ 1-3 นาที) ครั้งต่อไปเปิดได้ทันทีแม้ไม่มีอินเทอร์เน็ต</li>
   </ol>
+  <div class="warn"><b>เปิด start.bat แล้วขึ้นว่า "Smart App Control blocked a file that may be unsafe"</b><p>แปลว่าแตกไฟล์โดยยังไม่ได้ติ๊ก Unblock (บทที่ 2.2) ให้กด Okay ปิดหน้าต่าง แล้วคลิกขวาที่ไฟล์ zip เลือก <b>Properties</b> ติ๊ก <b>Unblock</b> กด OK จากนั้นแตกไฟล์ใหม่ไปที่เดิม เมื่อ Windows ถามให้เลือกแทนที่ไฟล์เดิม (Replace) แล้วดับเบิลคลิก <span class="file">start.bat</span> อีกครั้ง</p></div>
   <div class="tip"><b>ขึ้นข้อความ "ยังไม่ได้ติดตั้ง Bun ในเครื่องนี้"</b><p>แปลว่าขั้นที่ 1-3 ยังไม่สำเร็จ ลองทำใหม่อีกครั้ง หรือดูวิธีติดตั้งที่เว็บไซต์ bun.com</p></div>
   <div class="warn"><b>เลือกใช้วิธีเดียวตลอด</b><p>ข้อมูลร้านเก็บในโฟลเดอร์ <span class="file">data</span> ข้างไฟล์ที่ใช้เปิด วิธีที่ 1 กับวิธีที่ 2 จึงเป็นข้อมูลคนละชุด ถ้าจะเปลี่ยนวิธี ให้ปิดโปรแกรมก่อน แล้วย้ายโฟลเดอร์ <span class="file">data</span> ตามไปด้วย</p></div>
 
@@ -831,6 +833,7 @@ td.key { white-space: nowrap; font-weight: 600; }
   <div class="faq"><h3>ลืมรหัสสำรองข้อมูล</h3><p><span class="ui">ตั้งค่า</span> → <b>สำรองข้อมูล</b> → <span class="ui">เปลี่ยนรหัสสำรองข้อมูล</span> → กด <b>ลืมรหัสสำรองข้อมูลเดิม?</b> แล้วใช้รหัสผ่านเข้าระบบแทน ตั้งรหัสใหม่แล้ว<b>สำรองข้อมูลใหม่ทันที</b> (ไฟล์สำรองเก่ายังต้องใช้รหัสเดิมเปิด)</p></div>
   <div class="faq"><h3>ใส่รหัสผ่านผิดหลายครั้ง แล้วเข้าระบบไม่ได้</h3><p>ระบบล็อกชั่วคราวเพื่อกันคนแอบเดารหัส รอ 5 นาทีแล้วลองใหม่ ถ้าผิดซ้ำอีก เวลารอจะนานขึ้นเรื่อยๆ สูงสุด 1 ชั่วโมง</p></div>
   <div class="faq"><h3>Windows บล็อก stock-pos.exe หรือขึ้นว่า "ยังไม่ได้ติดตั้ง Bun ในเครื่องนี้"</h3><p>ใช้วิธีที่ 2 และติดตั้ง Bun ตามบทที่ 2.4</p></div>
+  <div class="faq"><h3>Windows บล็อก start.bat ("Smart App Control blocked a file that may be unsafe")</h3><p>คลิกขวาที่ไฟล์ zip เลือก Properties ติ๊ก Unblock กด OK แล้วแตกไฟล์ใหม่ไปที่เดิม เลือกแทนที่ไฟล์เดิม (บทที่ 2.2 และ 2.4)</p></div>
   <div class="faq"><h3>ขายไม่ได้ ขึ้นว่า "เหลือในสต็อกเพียง …"</h3><p>สต็อกในระบบไม่พอ ให้ <span class="ui">รับเข้า</span> หรือ <span class="ui">นับสต็อก</span> ให้ตรงกับของจริง หรือเปิดตัวเลือก "ขายได้แม้สต็อกในระบบหมด" (บทที่ 3.4)</p></div>
   <div class="faq"><h3>QR พร้อมเพย์ไม่ขึ้น</h3><p>ยังไม่ได้ใส่เลขพร้อมเพย์ ไปที่ <span class="ui">ตั้งค่า</span> → <b>การขายและใบเสร็จ</b></p></div>
   <div class="faq"><h3>พิมพ์ใบเสร็จแล้วตัวหนังสือเล็ก ขาด หรือมีหัวกระดาษแปลกๆ</h3><p>ตรวจการตั้งค่าตอนพิมพ์ตามบทที่ 7.2: ขอบกระดาษ None, Scale 100 และปิด Headers and footers</p></div>
