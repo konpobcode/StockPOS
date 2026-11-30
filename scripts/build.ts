@@ -23,8 +23,9 @@ const result = await Bun.build({
     autoloadDotenv: false,
     autoloadBunfig: false,
   },
-  // keep names readable: Elysia builds its request handlers from them
-  minify: { whitespace: true, syntax: true, identifiers: false },
+  // Elysia reads the code of each handler (names and line breaks) to decide what to prepare,
+  // e.g. the login cookie. Squeezing out whitespace hid it, and every page after login failed.
+  minify: { whitespace: false, syntax: true, identifiers: false },
   define: { 'process.env.NODE_ENV': JSON.stringify('production') },
 })
 
