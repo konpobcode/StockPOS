@@ -1,0 +1,4 @@
+# Store text with LF; Windows batch files must keep CRLF or cmd.exe misreads them.
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf

@@ -1,0 +1,40 @@
+{
+  "name": "stock-pos",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun scripts/dev.ts",
+    "css": "bun scripts/css.ts",
+    "start": "bun run --silent css && NODE_ENV=production bun src/server/index.ts --open",
+    "build": "bun scripts/build.ts",
+    "test": "bun test",
+    "test:pg": "bun scripts/test-pg.ts",
+    "typecheck": "tsc --noEmit",
+    "reset-password": "bun src/server/index.ts reset-password",
+    "reset-program": "bun run --silent css && bun src/server/index.ts reset-program --open"
+  },
+  "dependencies": {
+    "@elysia/eden": "^1.4.10",
+    "@elysia/static": "^1.4.12",
+    "@fontsource-variable/noto-sans-thai": "^5.3.0",
+    "@zxing/browser": "^0.2.1",
+    "elysia": "^1.4.32",
+    "lucide-react": "^1.83.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3",
+    "uqr": "^0.1.3"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@electric-sql/pglite-socket": "0.3.1",
+    "@tailwindcss/cli": "4.3.5",
+    "@types/bun": "^1.4.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

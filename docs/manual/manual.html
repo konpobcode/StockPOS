@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>คู่มือการใช้งาน Stock POS</title>
+<meta name="author" content="Stock POS">
+<style>
+@font-face { font-family: 'Noto Sans Thai'; font-weight: 100 900; font-display: block; src: url(fonts/noto-sans-thai-thai-wght-normal.woff2) format('woff2'); unicode-range: U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC; }
+@font-face { font-family: 'Noto Sans Thai'; font-weight: 100 900; font-display: block; src: url(fonts/noto-sans-thai-latin-ext-wght-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Noto Sans Thai'; font-weight: 100 900; font-display: block; src: url(fonts/noto-sans-thai-latin-wght-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+:root {
+  --ink: #1e293b; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc;
+  --brand: #059669; --brand-dark: #065f46; --brand-soft: #ecfdf5;
+  --amber: #b45309; --amber-soft: #fffbeb; --rose: #be123c; --rose-soft: #fff1f2; --sky: #0369a1; --sky-soft: #f0f9ff;
+  --mono: 'Cascadia Mono', Consolas, 'Noto Sans Thai', monospace;
+}
+@page {
+  size: A4;
+  margin: 15mm 15mm 17mm 15mm;
+  @top-right { content: "คู่มือการใช้งาน Stock POS"; font-family: 'Noto Sans Thai'; font-size: 7.5pt; color: #94a3b8; }
+  @bottom-center { content: counter(page); font-family: 'Noto Sans Thai'; font-size: 9pt; color: #64748b; }
+}
+@page front { margin: 0; @top-right { content: none; } @bottom-center { content: none; } }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: 'Noto Sans Thai', sans-serif; font-size: 10.5pt; line-height: 1.7; color: var(--ink); }
+p { margin: 0 0 6pt; }
+a { color: inherit; text-decoration: none; }
+b, strong { font-weight: 650; }
+.muted { color: var(--muted); }
+.small { font-size: 9pt; }
+
+/* ---------------------------------------------------------------- cover and contents */
+.front { page: front; }
+.cover {
+  height: 297mm; padding: 26mm 20mm 0; color: #fff; overflow: hidden; break-after: page;
+  background: linear-gradient(150deg, #047857 0%, #059669 45%, #14b8a6 100%);
+}
+.cover .logo { display: inline-grid; place-items: center; width: 22mm; height: 22mm; border-radius: 6mm; background: rgba(255,255,255,.16); }
+.cover .logo svg { width: 12mm; height: 12mm; }
+.cover h1 { font-size: 34pt; line-height: 1.25; margin: 10mm 0 3mm; font-weight: 700; }
+.cover .sub { font-size: 15pt; opacity: .95; margin: 0 0 6mm; font-weight: 500; }
+.cover .chips span { display: inline-block; margin: 0 2mm 2mm 0; padding: 1.2mm 4mm; border-radius: 99px; background: rgba(255,255,255,.18); font-size: 10.5pt; }
+.cover .hero { margin-top: 12mm; border-radius: 4mm; overflow: hidden; box-shadow: 0 10mm 25mm rgba(0,0,0,.28); border: 1.2mm solid rgba(255,255,255,.35); }
+.cover .hero img { display: block; width: 100%; }
+.cover .ver { margin-top: 9mm; font-size: 10pt; opacity: .9; }
+
+.toc-page { padding: 18mm 20mm 14mm; break-after: page; }
+.toc-page h2 { font-size: 20pt; margin: 0 0 6mm; color: var(--brand-dark); }
+.toc a { display: flex; align-items: baseline; gap: 3mm; padding: 1.5mm 0; border-bottom: 1px solid var(--line); }
+.toc .n { width: 8mm; height: 8mm; flex: none; display: grid; place-items: center; border-radius: 2mm; background: var(--brand-soft); color: var(--brand-dark); font-weight: 700; font-size: 10pt; align-self: center; }
+.toc .t { font-weight: 600; font-size: 11pt; }
+.toc .d { color: var(--muted); font-size: 8.8pt; flex: 1; }
+.toc .pg { font-weight: 600; color: var(--brand-dark); min-width: 8mm; text-align: right; }
+.quick { margin-top: 7mm; border: 1.5pt solid var(--brand); border-radius: 3mm; padding: 4mm 5mm; background: var(--brand-soft); break-inside: avoid; }
+.quick h3 { margin: 0 0 2mm; color: var(--brand-dark); font-size: 12pt; }
+.quick ol { margin: 0; padding-left: 5mm; }
+
+/* ---------------------------------------------------------------- chapters */
+.chapter { break-before: page; padding-top: 1.5mm; }
+.chapter-head { display: flex; gap: 5mm; align-items: center; margin: 0 0 5mm; padding-bottom: 4mm; border-bottom: 2pt solid var(--brand); }
+.chapter-head .num { flex: none; width: 15mm; height: 15mm; border-radius: 4mm; display: grid; place-items: center; background: var(--brand); color: #fff; font-size: 19pt; font-weight: 700; }
+.chapter-head h1 { margin: 0; font-size: 21pt; line-height: 1.5; color: var(--brand-dark); }
+.chapter-head p { margin: 0; color: var(--muted); font-size: 10pt; }
+.mk { font-size: 1pt; color: #fff; }
+h2 { font-size: 13.5pt; color: var(--brand-dark); margin: 6mm 0 2mm; line-height: 1.6; break-after: avoid; }
+h2 .no { color: var(--brand); margin-right: 1.5mm; }
+h3 { font-size: 11pt; margin: 4mm 0 1.5mm; line-height: 1.6; break-after: avoid; }
+ul, ol { margin: 0 0 6pt; padding-left: 6mm; }
+li { margin: 0 0 2pt; }
+
+/* numbered steps */
+ol.steps { list-style: none; padding: 0; counter-reset: step; margin: 2mm 0 4mm; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 9.5mm; margin-bottom: 2.2mm; break-inside: avoid; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: .5mm; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: 9pt; display: grid; place-items: center; line-height: 1; }
+
+/* things on screen, keys, files */
+.ui { display: inline-block; padding: 0 1.6mm; border-radius: 1.2mm; background: #e7f6ef; color: #064e3b; font-weight: 600; font-size: .95em; line-height: 1.45; border: .6pt solid #b7e4cf; }
+kbd { display: inline-block; min-width: 6mm; padding: 0 1.4mm; border: .7pt solid #cbd5e1; border-bottom-width: 1.6pt; border-radius: 1.2mm; background: #fff; font-family: var(--mono); font-size: .85em; text-align: center; line-height: 1.5; }
+.file { font-family: var(--mono); font-size: .88em; background: #f1f5f9; border-radius: 1mm; padding: 0 1.2mm; }
+
+/* boxes */
+:is(.tip, .warn, .danger, .info) { border-radius: 2.5mm; padding: 2.6mm 4mm 2.4mm 11mm; margin: 3mm 0 4mm; position: relative; break-inside: avoid; font-size: 9.8pt; line-height: 1.65; }
+:is(.tip, .warn, .danger, .info)::before { position: absolute; left: 3.6mm; top: 3.1mm; width: 5mm; height: 5mm; border-radius: 50%; color: #fff; font-weight: 800; font-size: 8.5pt; display: grid; place-items: center; line-height: 1; }
+:is(.tip, .warn, .danger, .info) > b:first-child { display: block; margin-bottom: .3mm; }
+:is(.tip, .warn, .danger, .info) > :last-child { margin-bottom: 0; }
+.tip { background: var(--brand-soft); border: .7pt solid #a7f3d0; }
+.tip::before { content: "✓"; background: var(--brand); }
+.warn { background: var(--amber-soft); border: .7pt solid #fcd34d; }
+.warn::before { content: "!"; background: #d97706; }
+.danger { background: var(--rose-soft); border: .7pt solid #fda4af; }
+.danger::before { content: "!"; background: var(--rose); }
+.info { background: var(--sky-soft); border: .7pt solid #bae6fd; }
+.info::before { content: "i"; background: var(--sky); font-family: Georgia, serif; font-style: italic; }
+
+/* pictures */
+figure { margin: 3mm 0 4.5mm; break-inside: avoid; }
+figure img { display: block; max-width: 100%; margin: 0 auto; border: .7pt solid #cbd5e1; border-radius: 2mm; box-shadow: 0 .6mm 2mm rgba(15,23,42,.10); }
+figcaption { text-align: center; font-size: 8.6pt; color: var(--muted); margin-top: 1.6mm; }
+.w90 img { width: 90%; } .w85 img { width: 85%; } .w75 img { width: 75%; } .w65 img { width: 65%; } .w80 img { width: 80%; } .w70 img { width: 70%; } .w60 img { width: 60%; } .w50 img { width: 50%; } .w55 img { width: 55%; } .w45 img { width: 45%; } .w40 img { width: 40%; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; align-items: start; margin: 2mm 0; }
+.row.l { grid-template-columns: 1.25fr 1fr; }
+.row.r { grid-template-columns: 1fr 1.25fr; }
+.row.ll { grid-template-columns: 1.6fr 1fr; }
+.row.s { grid-template-columns: .5fr 1fr; }
+.row.t { grid-template-columns: .85fr 1.15fr; }
+.row.ti { grid-template-columns: 1.3fr .9fr; }
+.row > * { min-width: 0; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm 3mm; margin: 2mm 0 3mm; }
+.keys div { display: flex; gap: 2mm; align-items: center; border: .7pt solid var(--line); border-radius: 2mm; padding: 1.2mm 2.5mm; font-size: 9.3pt; line-height: 1.5; }
+.row figure { margin-top: 0; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4.5mm; font-size: 9.6pt; }
+th, td { text-align: left; vertical-align: top; padding: 1.6mm 2.4mm; border-bottom: .7pt solid var(--line); }
+th { background: #f1f5f9; font-weight: 650; color: #334155; }
+table, tr { break-inside: avoid; }
+td.key { white-space: nowrap; font-weight: 600; }
+.yes { color: var(--brand-dark); } .no { color: var(--rose); }
+
+/* the black program window */
+.console { margin: 3mm 0 4.5mm; border-radius: 2.5mm; overflow: hidden; background: #0b1220; break-inside: avoid; box-shadow: 0 .8mm 2.5mm rgba(15,23,42,.18); }
+.console .bar { display: flex; align-items: center; gap: 1.6mm; padding: 1.8mm 3mm; background: #1e293b; color: #cbd5e1; font-size: 8pt; }
+.console .bar i { width: 2.4mm; height: 2.4mm; border-radius: 50%; background: #475569; display: inline-block; }
+.console .bar span { margin-left: 2mm; }
+.console pre { margin: 0; padding: 3mm 4mm 3.5mm; color: #e2e8f0; font-family: var(--mono); font-size: 8.4pt; line-height: 1.6; white-space: pre-wrap; }
+.console .hl { color: #6ee7b7; } .console .dim { color: #94a3b8; } .console .warnc { color: #fcd34d; } .console .you { color: #fff; background: #334155; padding: 0 1mm; border-radius: .8mm; }
+
+/* the Windows warning window, drawn simply */
+.smartscreen { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin: 3mm 0 2mm; break-inside: avoid; }
+.ss { background: #1a63b5; color: #fff; border-radius: 1.5mm; padding: 4mm 5mm 4mm; font-family: 'Segoe UI', 'Noto Sans Thai', sans-serif; min-height: 40mm; display: flex; flex-direction: column; justify-content: space-between; }
+.ss h4 { margin: 0 0 2.5mm; font-size: 13pt; font-weight: 400; }
+.ss p { font-size: 8.4pt; line-height: 1.5; margin: 0 0 2mm; opacity: .95; }
+.ss .link { text-decoration: underline; font-size: 8.4pt; }
+.ss .btns { display: flex; justify-content: flex-end; gap: 2mm; margin-top: 3mm; }
+.ss .btns span { border: .8pt solid #fff; padding: .8mm 3.5mm; font-size: 8.4pt; }
+.ss .btns span.go { outline: 1.4pt solid #fde047; outline-offset: .8mm; }
+.ss .link.go { outline: 1.4pt solid #fde047; outline-offset: .8mm; }
+.ss-cap { text-align: center; font-size: 8.6pt; color: var(--muted); margin-bottom: 4mm; }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 5mm; margin: 2mm 0 4mm; }
+.card { border: .7pt solid var(--line); border-radius: 2.5mm; padding: 2.5mm 3.5mm; break-inside: avoid; background: #fff; }
+.card b { display: block; color: var(--brand-dark); font-size: 10.5pt; }
+.card span { font-size: 9.3pt; color: #475569; }
+
+.two-col { columns: 2; column-gap: 7mm; }
+.two-col > * { break-inside: avoid; }
+.faq { border: .7pt solid var(--line); border-radius: 2.5mm; padding: 3mm 4mm; margin: 0 0 3.5mm; break-inside: avoid; }
+.faq h3 { margin: 0 0 1.5mm; color: var(--ink); font-size: 10.8pt; }
+.faq h3::before { content: "ถาม "; color: var(--brand); font-weight: 800; }
+.faq p, .faq ol, .faq ul { font-size: 9.8pt; }
+.faq > :last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<!-- ===================================================================== cover -->
+<section class="front cover">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></div>
+  <h1>คู่มือการใช้งาน<br>Stock POS</h1>
+  <p class="sub">โปรแกรมขายหน้าร้านและจัดการสต็อกสินค้า สำหรับร้านค้าทั่วไป</p>
+  <div class="chips"><span>ใช้ฟรี</span><span>ไม่ต้องต่ออินเทอร์เน็ตก็ขายได้</span><span>ข้อมูลอยู่ในเครื่องของคุณ</span><span>รับเงินสดและพร้อมเพย์</span></div>
+  <div class="hero"><img src="images/03-pos.jpg" alt=""></div>
+  <p class="ver">เวอร์ชัน 0.1.0 · พฤศจิกายน 2569</p>
+</section>
+
+<!-- ===================================================================== contents -->
+<section class="front toc-page">
+  <h2>สารบัญ</h2>
+  <nav class="toc">
+    <a href="#c1"><span class="n">1</span><span class="t">รู้จัก Stock POS</span><span class="d">ทำอะไรได้ สิ่งที่ต้องมี ข้อตกลงการใช้งาน</span><span class="pg" data-for="S01">3</span></a>
+    <a href="#c2"><span class="n">2</span><span class="t">ติดตั้งและเปิดโปรแกรม</span><span class="d">แตกไฟล์ เปิดด้วย .exe หรือด้วย Bun</span><span class="pg" data-for="S02">5</span></a>
+    <a href="#c3"><span class="n">3</span><span class="t">เริ่มใช้งานครั้งแรก</span><span class="d">สร้างบัญชี รหัสกู้คืน ข้อมูลร้าน พร้อมเพย์</span><span class="pg" data-for="S03">8</span></a>
+    <a href="#c4"><span class="n">4</span><span class="t">สินค้าและสต็อก</span><span class="d">เพิ่มสินค้า รับของเข้า นับสต็อก ประวัติ</span><span class="pg" data-for="S04">10</span></a>
+    <a href="#c5"><span class="n">5</span><span class="t">ขายสินค้า</span><span class="d">แตะ พิมพ์ ยิงบาร์โค้ด สแกนกล้อง</span><span class="pg" data-for="S05">13</span></a>
+    <a href="#c6"><span class="n">6</span><span class="t">รับเงิน</span><span class="d">เงินสด โอนพร้อมเพย์ และจ่ายผสม</span><span class="pg" data-for="S06">14</span></a>
+    <a href="#c7"><span class="n">7</span><span class="t">ใบเสร็จและบิลย้อนหลัง</span><span class="d">พิมพ์ 4 ขนาด ดูบิลเก่า ยกเลิกบิล</span><span class="pg" data-for="S07">15</span></a>
+    <a href="#c8"><span class="n">8</span><span class="t">สรุปยอดขาย</span><span class="d">รายวัน รายเดือน รายปี ขายดีขายไม่ดี</span><span class="pg" data-for="S08">17</span></a>
+    <a href="#c9"><span class="n">9</span><span class="t">บัญชีพนักงาน</span><span class="d">เพิ่มพนักงาน และสิ่งที่พนักงานทำได้</span><span class="pg" data-for="S09">18</span></a>
+    <a href="#c10"><span class="n">10</span><span class="t">สำรองข้อมูลและย้ายเครื่อง</span><span class="d">ไฟล์สำรองเข้ารหัส กู้คืน อัปเดตเวอร์ชัน</span><span class="pg" data-for="S10">19</span></a>
+    <a href="#c11"><span class="n">11</span><span class="t">ที่เก็บข้อมูล: ในเครื่อง หรือ Supabase</span><span class="d">เลือกแบบไหนดี วิธีเชื่อมต่อ</span><span class="pg" data-for="S11">21</span></a>
+    <a href="#c12"><span class="n">12</span><span class="t">แท็บเล็ต มือถือ และอุปกรณ์เสริม</span><span class="d">เครื่องยิงบาร์โค้ด เครื่องพิมพ์ กล้อง</span><span class="pg" data-for="S12">23</span></a>
+    <a href="#c13"><span class="n">13</span><span class="t">แก้ปัญหาที่พบบ่อย</span><span class="d">ลืมรหัสผ่าน โปรแกรมค้าง เริ่มใหม่</span><span class="pg" data-for="S13">25</span></a>
+    <a href="#c14"><span class="n">14</span><span class="t">ความปลอดภัยที่ควรรู้</span><span class="d">โปรแกรมดูแลอะไรให้ และคุณควรทำอะไร</span><span class="pg" data-for="S14">28</span></a>
+    <a href="#c15"><span class="n">15</span><span class="t">สำหรับนักพัฒนา</span><span class="d">ซอร์สโค้ด คำสั่ง และการต่อยอด</span><span class="pg" data-for="S15">29</span></a>
+    <a href="#c16"><span class="n">ก</span><span class="t">ภาคผนวก</span><span class="d">ปุ่มลัด และไฟล์ทั้งหมดในชุดนี้</span><span class="pg" data-for="S16">30</span></a>
+  </nav>
+  <div class="quick">
+    <h3>รีบใช้ อ่านแค่นี้ก่อนก็ได้</h3>
+    <ol>
+      <li>คลิกขวาที่ไฟล์ zip เลือก <b>Extract All</b> (แยกไฟล์ทั้งหมด) แล้วเก็บโฟลเดอร์ไว้ที่ถาวร เช่น ไดรฟ์ C: หรือ D:</li>
+      <li>เปิดโฟลเดอร์ <span class="file">1-Windows-Program</span> แล้วดับเบิลคลิก <span class="file">stock-pos.exe</span> ถ้า Windows ขึ้นหน้าต่างสีน้ำเงิน ให้กด <b>More info</b> แล้วกด <b>Run anyway</b> (ถ้า Windows ไม่ยอมให้เปิด ดูวิธีที่ 2 ในบทที่ 2)</li>
+      <li>เบราว์เซอร์จะเปิดหน้าโปรแกรมให้เอง กรอกชื่อร้าน สร้างบัญชี แล้ว<b>จดรหัสกู้คืน</b>เก็บไว้</li>
+      <li>เพิ่มสินค้าที่เมนู <span class="ui">สินค้า/สต็อก</span> แล้วไปขายที่เมนู <span class="ui">ขายสินค้า</span></li>
+      <li>ระหว่างขาย <b>อย่าปิดหน้าต่างสีดำ</b> ของโปรแกรม และ<b>สำรองข้อมูล</b>อย่างน้อยสัปดาห์ละครั้ง</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================================== 1 -->
+<section class="chapter" id="c1">
+  <div class="chapter-head"><div class="num">1</div><div><h1>รู้จัก Stock POS</h1><p>โปรแกรมขายของหน้าร้าน ใช้แทนเครื่องคิดเงินและสมุดจดสต็อก<span class="mk">@@S01@@</span></p></div></div>
+
+  <p>Stock POS เปิดใช้งานผ่านเบราว์เซอร์ (Edge หรือ Chrome) บนคอมพิวเตอร์ของร้าน ข้อมูลทั้งหมดเก็บอยู่ในเครื่องของคุณเอง ขายได้แม้ไม่มีอินเทอร์เน็ต และไม่มีค่าใช้จ่ายรายเดือน</p>
+
+  <h2>ทำอะไรได้บ้าง</h2>
+  <div class="cards">
+    <div class="card"><b>ขายสินค้า</b><span>แตะรูปสินค้า พิมพ์ชื่อหรือรหัส ยิงบาร์โค้ด หรือสแกนด้วยกล้อง</span></div>
+    <div class="card"><b>รับเงิน</b><span>เงินสด (คิดเงินทอนให้) โอนพร้อมเพย์ (QR มียอดเงินในตัว) หรือจ่ายผสมทั้งสองแบบ</span></div>
+    <div class="card"><b>ใบเสร็จ</b><span>พิมพ์ได้ 4 ขนาด: สลิป 58 มม. สลิป 80 มม. กระดาษ A5 และ A4</span></div>
+    <div class="card"><b>สต็อกสินค้า</b><span>ตัดสต็อกเองเมื่อขาย รับของเข้า นับสต็อก และเตือนเมื่อสินค้าใกล้หมด</span></div>
+    <div class="card"><b>สรุปยอดขาย</b><span>รายวัน รายเดือน รายปี กำไร สินค้าขายดีและขายไม่ดี พิมพ์ใบสรุปได้</span></div>
+    <div class="card"><b>บัญชีพนักงาน</b><span>พนักงานมีชื่อเข้าระบบของตัวเอง ขายได้ แต่ไม่เห็นต้นทุนและกำไร</span></div>
+    <div class="card"><b>สำรองข้อมูล</b><span>ไฟล์สำรองถูกเข้ารหัส ใครไม่มีรหัสก็เปิดอ่านไม่ได้</span></div>
+    <div class="card"><b>เลือกที่เก็บข้อมูลได้</b><span>เก็บในเครื่อง (ค่าเริ่มต้น) หรือเก็บบนอินเทอร์เน็ตด้วย Supabase</span></div>
+  </div>
+
+  <h2>สิ่งที่ต้องมี</h2>
+  <table>
+    <tr><th style="width:52%">อุปกรณ์</th><th>จำเป็นไหม</th></tr>
+    <tr><td>คอมพิวเตอร์ Windows 10 หรือ 11 (64 บิต)</td><td class="yes">จำเป็น</td></tr>
+    <tr><td>เบราว์เซอร์ Microsoft Edge หรือ Google Chrome</td><td class="yes">จำเป็น (Windows มี Edge ติดมาอยู่แล้ว)</td></tr>
+    <tr><td>อินเทอร์เน็ต</td><td>ไม่ต้องใช้ตอนขาย ใช้แค่ตอนติดตั้งวิธีที่ 2 ครั้งแรก และตอนใช้ Supabase</td></tr>
+    <tr><td>เครื่องยิงบาร์โค้ด (USB หรือ Bluetooth)</td><td>ไม่บังคับ ช่วยให้ขายเร็วขึ้น</td></tr>
+    <tr><td>เครื่องพิมพ์ใบเสร็จ (สลิป 58/80 มม.) หรือเครื่องพิมพ์ธรรมดา</td><td>ไม่บังคับ</td></tr>
+    <tr><td>กล้องเว็บแคม หรือกล้องของโน้ตบุ๊ก</td><td>ไม่บังคับ ใช้สแกนบาร์โค้ดและ QR</td></tr>
+    <tr><td>แท็บเล็ตหรือมือถือ</td><td>ไม่บังคับ ใช้เป็นเครื่องขายเพิ่ม (บทที่ 12)</td></tr>
+  </table>
+
+  <h2>ข้อตกลงการใช้งาน</h2>
+  <div class="warn"><b>โปรดอ่านก่อนใช้ (มีในไฟล์ ข้อตกลงการใช้งาน.txt ด้วย)</b>
+    <ol>
+      <li>โปรแกรมนี้แจกฟรี ให้ไว้ตามสภาพ ไม่มีการรับประกันว่าจะทำงานถูกต้อง ไม่มีข้อผิดพลาด หรือเหมาะกับงานของคุณ</li>
+      <li>ผู้พัฒนาและผู้แจกไม่รับผิดชอบความเสียหายใด ๆ จากการใช้หรือใช้งานไม่ได้ เช่น ข้อมูลสูญหาย ยอดเงินหรือสต็อกคลาดเคลื่อน รายได้ที่เสียไป</li>
+      <li>ผู้ใช้ต้องตรวจสอบยอดและสำรองข้อมูลเองอย่างสม่ำเสมอ</li>
+      <li>ใบเสร็จจากโปรแกรมนี้ไม่ใช่ใบกำกับภาษี และโปรแกรมไม่ได้รับอนุมัติจากกรมสรรพากร</li>
+      <li>ข้อมูลร้านเก็บในเครื่องของผู้ใช้ หรือในฐานข้อมูลที่ผู้ใช้ตั้งเอง ผู้แจกไม่ได้รับข้อมูลใด ๆ ผู้ใช้เป็นผู้ดูแลข้อมูลในร้านของตนเอง</li>
+      <li>ไม่มีบริการดูแลหรือแก้ปัญหาให้ การตอบคำถามเป็นความสมัครใจ</li>
+      <li>ควรดาวน์โหลดจากลิงก์ต้นทางของผู้แจกเท่านั้น ไฟล์ที่ได้จากที่อื่นอาจถูกดัดแปลง และผู้แจกไม่รับผิดชอบไฟล์เหล่านั้น</li>
+      <li>การใช้โปรแกรมถือว่ายอมรับข้อตกลงนี้</li>
+    </ol>
+    <p class="small">สัญญาอนุญาตของโปรแกรมคือ MIT (ไฟล์ <span class="file">LICENSE.txt</span>) ส่วนซอฟต์แวร์โอเพนซอร์สอื่นที่รวมอยู่ในโปรแกรมและสัญญาอนุญาตของแต่ละตัว อยู่ในไฟล์ <span class="file">THIRD-PARTY-NOTICES.txt</span> ในโฟลเดอร์ <span class="file">1-Windows-Program</span></p>
+  </div>
+
+</section>
+
+<!-- ===================================================================== 2 -->
+<section class="chapter" id="c2">
+  <div class="chapter-head"><div class="num">2</div><div><h1>ติดตั้งและเปิดโปรแกรม</h1><p>ไม่ต้องติดตั้งแบบโปรแกรมทั่วไป แค่แตกไฟล์แล้วดับเบิลคลิก<span class="mk">@@S02@@</span></p></div></div>
+
+  <h2><span class="no">2.1</span>ในไฟล์ zip มีอะไรบ้าง</h2>
+  <table>
+    <tr><th style="width:38%">ไฟล์ / โฟลเดอร์</th><th>ใช้ทำอะไร</th></tr>
+    <tr><td><span class="file">ข้อตกลงการใช้งาน.txt</span></td><td>ข้อตกลงและข้อจำกัดความรับผิด อ่านก่อนใช้ (มีในบทที่ 1 ด้วย)</td></tr>
+    <tr><td><span class="file">คู่มือการใช้งาน StockPOS.pdf</span></td><td>คู่มือเล่มนี้</td></tr>
+    <tr><td><span class="file">อ่านก่อน.txt</span></td><td>วิธีเริ่มต้นแบบสั้นๆ</td></tr>
+    <tr><td><span class="file">1-Windows-Program</span></td><td>โปรแกรมพร้อมใช้ <span class="file">stock-pos.exe</span> ไฟล์ช่วยเหลือ และไฟล์สัญญาอนุญาต ใช้กับวิธีที่ 1</td></tr>
+    <tr><td><span class="file">2-Source-Code</span></td><td>โปรแกรมแบบซอร์สโค้ด ใช้กับวิธีที่ 2 (เปิดด้วย Bun) และสำหรับนักพัฒนาที่อยากแก้ไขต่อยอด</td></tr>
+  </table>
+
+  <h2><span class="no">2.2</span>แตกไฟล์ zip ก่อน (สำคัญ)</h2>
+  <ol class="steps">
+    <li>คลิกขวาที่ไฟล์ <span class="file">StockPOS-v0.1.0.zip</span> แล้วเลือก <b>Extract All…</b> (แยกไฟล์ทั้งหมด)</li>
+    <li>เลือกที่เก็บแบบถาวร เช่น ไดรฟ์ <span class="file">C:\</span> หรือ <span class="file">D:\</span> แล้วกด <b>Extract</b> (แยกไฟล์)</li>
+    <li>จะได้โฟลเดอร์ <span class="file">StockPOS-v0.1.0</span> ข้างในมีโฟลเดอร์ <span class="file">1-Windows-Program</span> และ <span class="file">2-Source-Code</span></li>
+  </ol>
+  <div class="danger"><b>อย่าเปิดโปรแกรมจากในไฟล์ zip โดยตรง</b><p>ถ้าดับเบิลคลิกเข้าไปในไฟล์ zip แล้วเปิดโปรแกรมเลย Windows จะเปิดจากโฟลเดอร์ชั่วคราว ข้อมูลร้านอาจหายเมื่อปิดเครื่อง และอย่าเก็บไว้ในโฟลเดอร์ Downloads ที่มักถูกลบทิ้ง</p></div>
+  <div class="tip"><b>ลดหน้าต่างเตือนของ Windows</b><p>ถ้าได้ไฟล์ zip มาจากอินเทอร์เน็ต ก่อนแตกไฟล์ให้คลิกขวาที่ zip เลือก <b>Properties</b> (คุณสมบัติ) ติ๊กช่อง <b>Unblock</b> (เลิกบล็อก) ด้านล่าง แล้วกด OK</p></div>
+
+  <h2><span class="no">2.3</span>วิธีที่ 1: เปิดด้วย stock-pos.exe (ง่ายที่สุด)</h2>
+  <ol class="steps">
+    <li>เปิดโฟลเดอร์ <span class="file">1-Windows-Program</span> แล้วดับเบิลคลิก <span class="file">stock-pos.exe</span></li>
+    <li>ครั้งแรก Windows อาจขึ้นหน้าต่างสีน้ำเงิน <b>Windows protected your PC</b> ให้กดคำว่า <b>More info</b> (ข้อมูลเพิ่มเติม) แล้วกดปุ่ม <b>Run anyway</b> (เรียกใช้)</li>
+    <li>จะมีหน้าต่างสีดำขึ้นมา แล้วเบราว์เซอร์เปิดหน้าโปรแกรมให้เอง ไปต่อที่บทที่ 3 ได้เลย</li>
+  </ol>
+  <div class="smartscreen">
+    <div class="ss"><h4>Windows protected your PC</h4><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p><div><span class="link go">More info</span></div><div class="btns"><span>Don't run</span></div></div>
+    <div class="ss"><h4>Windows protected your PC</h4><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p><p>App: stock-pos.exe<br>Publisher: Unknown publisher</p><div class="btns"><span class="go">Run anyway</span><span>Don't run</span></div></div>
+  </div>
+  <p class="ss-cap">ภาพจำลองหน้าต่างเตือนของ Windows: กด More info (ซ้าย) แล้วกด Run anyway (ขวา) ถ้า Windows เป็นภาษาไทย ปุ่มจะเป็นคำแปลภาษาไทย</p>
+  <div class="info"><b>ทำไม Windows เตือน</b><p>โปรแกรมนี้ยังไม่มี "ลายเซ็นดิจิทัล" ซึ่งเป็นใบรับรองที่ต้องซื้อรายปี Windows จึงเตือนโปรแกรมที่ไม่รู้จักไว้ก่อน ไม่ได้แปลว่ามีไวรัส (ให้ใช้ไฟล์ที่ได้จากผู้แจกโดยตรงเท่านั้น)</p></div>
+  <div class="warn"><b>ถ้า Windows ไม่ยอมให้เปิดเลย</b><p>บางเครื่องเปิดระบบ Smart App Control ไว้ จะบล็อกทันทีโดยไม่มีปุ่ม Run anyway ให้ใช้วิธีที่ 2 แทน</p></div>
+
+  <h2><span class="no">2.4</span>วิธีที่ 2: เปิดด้วย Bun (เมื่อวิธีที่ 1 ถูกบล็อก)</h2>
+  <p>Bun เป็นโปรแกรมฟรีที่ใช้รัน Stock POS ติดตั้งครั้งเดียวก็พอ</p>
+  <ol class="steps">
+    <li>กดปุ่ม Windows บนคีย์บอร์ด พิมพ์ <b>PowerShell</b> แล้วกด <kbd>Enter</kbd></li>
+    <li>คัดลอกคำสั่งนี้ไปวางในหน้าต่าง PowerShell (คลิกขวาเพื่อวาง) แล้วกด <kbd>Enter</kbd><br><span class="file">powershell -c "irm bun.sh/install.ps1 | iex"</span></li>
+    <li>รอจนขึ้นว่าติดตั้งเสร็จ แล้วปิดหน้าต่าง PowerShell</li>
+    <li>เปิดโฟลเดอร์ <span class="file">2-Source-Code</span> แล้วดับเบิลคลิก <span class="file">start.bat</span></li>
+    <li>ครั้งแรกโปรแกรมจะดาวน์โหลดไฟล์ที่จำเป็น (ต้องต่ออินเทอร์เน็ต ใช้เวลาประมาณ 1-3 นาที) ครั้งต่อไปเปิดได้ทันทีแม้ไม่มีอินเทอร์เน็ต</li>
+  </ol>
+  <div class="tip"><b>ขึ้นข้อความ "ยังไม่ได้ติดตั้ง Bun ในเครื่องนี้"</b><p>แปลว่าขั้นที่ 1-3 ยังไม่สำเร็จ ลองทำใหม่อีกครั้ง หรือดูวิธีติดตั้งที่เว็บไซต์ bun.com</p></div>
+  <div class="warn"><b>เลือกใช้วิธีเดียวตลอด</b><p>ข้อมูลร้านเก็บในโฟลเดอร์ <span class="file">data</span> ข้างไฟล์ที่ใช้เปิด วิธีที่ 1 กับวิธีที่ 2 จึงเป็นข้อมูลคนละชุด ถ้าจะเปลี่ยนวิธี ให้ปิดโปรแกรมก่อน แล้วย้ายโฟลเดอร์ <span class="file">data</span> ตามไปด้วย</p></div>
+
+  <h2><span class="no">2.5</span>หน้าต่างสีดำคืออะไร</h2>
+  <div class="console"><div class="bar"><i></i><i></i><i></i><span>stock-pos.exe</span></div><pre>
+  <span class="hl">Stock POS พร้อมใช้งาน  http://localhost:3000</span>
+  ฐานข้อมูล: ออฟไลน์ในเครื่อง C:\StockPOS-v0.1.0\1-Windows-Program\data\stock.db
+  โฟลเดอร์ข้อมูล: C:\StockPOS-v0.1.0\1-Windows-Program\data
+  เปิดได้เฉพาะเครื่องนี้ (อยากให้แท็บเล็ตในวง Wi-Fi เดียวกันใช้ได้ ให้เปิดด้วย start-tablet.bat)</pre></div>
+  <ul>
+    <li>หน้าต่างนี้คือตัวโปรแกรม <b>ต้องเปิดไว้ตลอดเวลาที่ขายของ</b> ย่อเก็บได้ (ปุ่ม <b>–</b> มุมขวาบน) แต่<b>ห้ามปิด</b> เพราะปิดหน้าต่าง = ปิดโปรแกรม</li>
+    <li>บรรทัด <b>โฟลเดอร์ข้อมูล</b> บอกว่าข้อมูลร้านอยู่ที่ไหน (อย่าลบโฟลเดอร์ <span class="file">data</span>)</li>
+    <li>ถ้าเผลอปิดเบราว์เซอร์ ให้เปิดเบราว์เซอร์ใหม่แล้วพิมพ์ <span class="file">localhost:3000</span> ในช่องที่อยู่เว็บ</li>
+  </ul>
+
+  <h2><span class="no">2.6</span>เปิดและปิดโปรแกรมทุกวัน</h2>
+  <ul>
+    <li><b>เปิด:</b> ดับเบิลคลิกไฟล์เดิม (<span class="file">stock-pos.exe</span> หรือ <span class="file">start.bat</span>) ถ้าเผลอดับเบิลคลิกซ้ำตอนที่เปิดอยู่แล้ว ก็แค่เปิดหน้าเว็บให้ ไม่เกิดปัญหา</li>
+    <li><b>ปิด:</b> ปิดหน้าต่างสีดำ ข้อมูลถูกบันทึกทันทีทุกครั้งที่ขาย ไม่ต้องกดบันทึก</li>
+    <li><b>สร้างไอคอนบนหน้าจอ:</b> คลิกขวาที่ไฟล์ เลือก <b>Show more options</b> → <b>Send to</b> → <b>Desktop (create shortcut)</b></li>
+    <li><b>ให้เปิดเองตอนเปิดเครื่อง:</b> กด <kbd>Windows</kbd> + <kbd>R</kbd> พิมพ์ <span class="file">shell:startup</span> กด <kbd>Enter</kbd> แล้วคัดลอกไอคอนทางลัดไปวางในโฟลเดอร์ที่เปิดขึ้นมา</li>
+  </ul>
+</section>
+
+<!-- ===================================================================== 3 -->
+<section class="chapter" id="c3">
+  <div class="chapter-head"><div class="num">3</div><div><h1>เริ่มใช้งานครั้งแรก</h1><p>ทำครั้งเดียว ใช้เวลาประมาณ 5 นาที<span class="mk">@@S03@@</span></p></div></div>
+
+  <h2><span class="no">3.1</span>สร้างบัญชีเจ้าของร้าน</h2>
+  <div class="row r">
+    <figure><img src="images/card-01-setup.jpg" alt=""><figcaption>หน้าตั้งค่าครั้งแรก</figcaption></figure>
+    <div>
+      <p>เปิดโปรแกรมครั้งแรกจะเจอหน้านี้ กรอกให้ครบ:</p>
+      <ul>
+        <li><b>ชื่อร้าน</b> แสดงบนใบเสร็จ (แก้ทีหลังได้)</li>
+        <li><b>ชื่อของคุณ</b> แสดงบนใบเสร็จในช่องพนักงาน</li>
+        <li><b>ชื่อผู้ใช้</b> ใช้ตอนเข้าระบบ เป็นภาษาอังกฤษหรือตัวเลข เช่น owner</li>
+        <li><b>รหัสผ่าน</b> อย่างน้อย 8 ตัว ห้ามง่ายเกินไป เช่น 12345678 หรือ password โปรแกรมจะไม่ยอมรับ</li>
+      </ul>
+      <p>แล้วกด <span class="ui">สร้างบัญชี</span></p>
+    </div>
+  </div>
+
+  <h2><span class="no">3.2</span>จดรหัสกู้คืน (สำคัญมาก)</h2>
+  <div class="row r">
+    <figure><img src="images/card-02-recovery-code.jpg" alt=""><figcaption>รหัสกู้คืน แสดงครั้งเดียว</figcaption></figure>
+    <div>
+      <p><b>รหัสกู้คืน</b> คือรหัส 16 ตัวที่ใช้ตั้งรหัสผ่านใหม่เมื่อคุณลืมรหัสผ่าน โปรแกรมแสดงให้ดูครั้งเดียว</p>
+      <ol class="steps">
+        <li>กด <span class="ui">บันทึกเป็นไฟล์</span> หรือจดลงกระดาษ หรือถ่ายรูปเก็บในมือถือ ให้อยู่นอกคอมพิวเตอร์เครื่องนี้</li>
+        <li>ติ๊กช่อง <span class="ui">ฉันจด/บันทึกรหัสกู้คืนเก็บไว้แล้ว</span></li>
+        <li>กด <span class="ui">เข้าใช้งาน</span></li>
+      </ol>
+      <div class="warn"><b>เก็บให้ดี</b><p>ใครได้รหัสกู้คืนไปจะตั้งรหัสผ่านใหม่ได้ อย่าให้คนอื่นเห็น ถ้าทำหาย สร้างใหม่ได้ที่ <span class="ui">ตั้งค่า</span> → <span class="ui">บัญชีผู้ใช้</span></p></div>
+    </div>
+  </div>
+
+  <h2><span class="no">3.3</span>ใส่ข้อมูลร้าน</h2>
+  <div class="row t">
+    <div><p>ไปที่เมนู <span class="ui">ตั้งค่า</span> (รูปเฟือง ซ้ายล่าง) หัวข้อ <b>ข้อมูลร้าน</b> กรอกชื่อร้าน สาขา ที่อยู่ เบอร์โทร เลขประจำตัวผู้เสียภาษี และข้อความท้ายใบเสร็จ แล้วกด <span class="ui">บันทึกข้อมูลร้าน</span></p><p>ข้อมูลเหล่านี้จะไปอยู่บนหัวใบเสร็จและใบสรุปยอด</p></div>
+    <figure><img src="images/c-set-shop.jpg" alt=""><figcaption>ตั้งค่า → ข้อมูลร้าน</figcaption></figure>
+  </div>
+
+  <h2><span class="no">3.4</span>การขายและใบเสร็จ และเลขพร้อมเพย์</h2>
+  <figure class="w60"><img src="images/c-set-sales.jpg" alt=""><figcaption>ตั้งค่า → การขายและใบเสร็จ</figcaption></figure>
+  <table>
+    <tr><th style="width:36%">ตัวเลือก</th><th>ความหมาย</th></tr>
+    <tr><td>ขนาดใบเสร็จเริ่มต้น</td><td>เลือกให้ตรงกับเครื่องพิมพ์ที่มี (เปลี่ยนได้ทุกครั้งตอนพิมพ์)</td></tr>
+    <tr><td>แสดงชื่อพนักงานบนใบเสร็จ</td><td>ใบเสร็จจะบอกว่าใครเป็นคนขาย</td></tr>
+    <tr><td>ขายได้แม้สต็อกในระบบหมด</td><td>เปิดไว้ถ้ายังไม่ได้ใส่จำนวนสต็อกจริง จะได้ขายไปก่อนได้ (สต็อกจะติดลบ)</td></tr>
+    <tr><td>ให้พนักงานใส่ส่วนลดท้ายบิลได้</td><td>ปกติปิดไว้ เจ้าของร้านใส่ส่วนลดได้คนเดียว</td></tr>
+    <tr><td>เลขพร้อมเพย์สำหรับรับโอน</td><td>เบอร์มือถือ 10 หลัก หรือเลขบัตรประชาชน/เลขผู้เสียภาษี 13 หลัก ใส่แล้วกด <span class="ui">บันทึก</span> ตอนรับเงินจะมี QR พร้อมยอดเงินให้ลูกค้าสแกน</td></tr>
+  </table>
+  <div class="tip"><b>ลองสแกน QR ตัวอย่างก่อนใช้จริง</b><p>หลังบันทึกเลขพร้อมเพย์ จะมี QR ตัวอย่าง 1 บาท ให้ลองสแกนด้วยแอปธนาคาร ดูว่าชื่อบัญชีที่ขึ้นเป็นของร้านจริง (ดูแค่ชื่อ ไม่ต้องโอน)</p></div>
+</section>
+
+<!-- ===================================================================== 4 -->
+<section class="chapter" id="c4">
+  <div class="chapter-head"><div class="num">4</div><div><h1>สินค้าและสต็อก</h1><p>เพิ่มสินค้า รับของเข้า นับสต็อก และดูประวัติ (เฉพาะเจ้าของร้าน)<span class="mk">@@S04@@</span></p></div></div>
+
+  <h2><span class="no">4.1</span>หน้าสินค้า/สต็อก</h2>
+  <figure class="w75"><img src="images/10-products.jpg" alt=""><figcaption>เมนู สินค้า/สต็อก</figcaption></figure>
+  <ul>
+    <li>ด้านบนบอกจำนวนสินค้า และ<b>มูลค่าสต็อกตามทุน</b> (ของในร้านตอนนี้คิดเป็นเงินเท่าไร)</li>
+    <li>แท็บ <span class="ui">กำลังขาย</span> <span class="ui">ใกล้หมด</span> <span class="ui">ปิดขาย</span> ช่องค้นหา และตัวกรองหมวดหมู่</li>
+    <li>ตัวเลขคงเหลือเป็น<b>สีส้ม</b>เมื่อสินค้าใกล้หมด</li>
+    <li>ปุ่มท้ายแถว: <span class="ui">รับเข้า</span> <span class="ui">นับสต็อก</span> รูปนาฬิกา = ประวัติสต็อก รูปดินสอ = แก้ไขสินค้า</li>
+  </ul>
+
+  <h2><span class="no">4.2</span>เพิ่มสินค้าใหม่</h2>
+  <div class="row l">
+    <figure><img src="images/c-product-new.jpg" alt=""><figcaption>กด + เพิ่มสินค้า</figcaption></figure>
+    <div class="small">
+      <p><b>รูปสินค้า</b> กดที่กรอบแล้วเลือกรูป โปรแกรมย่อรูปให้เอง</p>
+      <p><b>ชื่อสินค้า</b> (ต้องกรอก)</p>
+      <p><b>รหัส/บาร์โค้ด</b> ยิงบาร์โค้ดใส่ช่องนี้ได้เลย หรือกดรูปกล้องเพื่อสแกน ถ้าสินค้าไม่มีบาร์โค้ด กดรูปไม้กายสิทธิ์ให้โปรแกรมสร้างรหัสให้</p>
+      <p><b>หมวดหมู่</b> เลือก หรือกด <b>+</b> เพื่อเพิ่มหมวดใหม่</p>
+      <p><b>หน่วยนับ</b> เช่น ชิ้น ขวด ซอง กก.</p>
+      <p><b>ราคาขาย</b> (ต้องกรอก) และ <b>ต้นทุน</b> ใช้คิดกำไร พนักงานมองไม่เห็นต้นทุน</p>
+      <p><b>จำนวนในสต็อกตอนนี้</b> ของที่มีอยู่ในร้าน</p>
+      <p><b>แจ้งเตือนเมื่อเหลือไม่เกิน</b> เช่น ใส่ 10 = เหลือ 10 ชิ้นเมื่อไรจะขึ้นว่าใกล้หมด</p>
+      <p>แล้วกด <span class="ui">บันทึก</span></p>
+    </div>
+  </div>
+  <div class="info"><b>แก้ไขสินค้า</b><p>กดรูปดินสอที่แถวสินค้า แก้ชื่อ ราคา รูป ได้ทุกอย่าง ยกเว้นจำนวนสต็อก ซึ่งต้องเปลี่ยนด้วยปุ่ม <span class="ui">รับเข้า</span> หรือ <span class="ui">นับสต็อก</span> เพื่อให้มีประวัติทุกครั้ง ถ้าเลิกขายสินค้าไหน ให้ปิดสวิตช์ <b>เปิดขาย</b> สินค้าจะไม่แสดงในหน้าขาย แต่ยังอยู่ในรายงาน ส่วนปุ่ม <span class="ui">หมวดหมู่</span> มุมขวาบนใช้เพิ่ม เปลี่ยนชื่อ หรือลบหมวดหมู่</p></div>
+
+  <h2><span class="no">4.3</span>รับสินค้าเข้า (ของมาส่ง)</h2>
+  <div class="row l">
+    <figure><img src="images/c-receive.jpg" alt=""><figcaption>ปุ่ม รับเข้า</figcaption></figure>
+    <div>
+      <ol class="steps">
+        <li>กด <span class="ui">รับเข้า</span> ที่แถวสินค้า</li>
+        <li>ใส่จำนวนที่รับเข้า และต้นทุนต่อหน่วย (โปรแกรมคิดต้นทุนเฉลี่ยให้เอง)</li>
+        <li>ใส่หมายเหตุถ้ามี เช่น ชื่อร้านค้าส่ง หรือเลขที่ใบส่งของ</li>
+        <li>กด <span class="ui">บันทึกรับเข้า</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <h2><span class="no">4.4</span>นับสต็อก / ปรับยอด</h2>
+  <div class="row l">
+    <figure><img src="images/c-adjust.jpg" alt=""><figcaption>ปุ่ม นับสต็อก</figcaption></figure>
+    <div>
+      <p>ใช้เมื่อนับของจริงแล้วไม่ตรงกับในระบบ เช่น ของเสีย ของหาย ของแตก</p>
+      <ol class="steps">
+        <li>กด <span class="ui">นับสต็อก</span> ที่แถวสินค้า</li>
+        <li>ใส่จำนวนที่นับได้จริง และเหตุผล</li>
+        <li>กด <span class="ui">บันทึกยอดที่นับได้</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <h2><span class="no">4.5</span>ประวัติสต็อก</h2>
+  <div class="row l">
+    <figure><img src="images/c-history.jpg" alt=""><figcaption>รูปนาฬิกา = ประวัติสต็อก</figcaption></figure>
+    <div>
+      <p>ทุกครั้งที่สต็อกเปลี่ยนจะถูกบันทึกไว้: <b>ขาย</b> <b>รับเข้า</b> <b>ปรับยอด</b> และ <b>ยกเลิกบิล</b> พร้อมวันเวลา จำนวน ยอดคงเหลือ และชื่อคนทำ</p>
+      <p>ใช้ตรวจย้อนหลังได้ว่าของหายไปตอนไหน</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== 5 -->
+<section class="chapter" id="c5">
+  <div class="chapter-head"><div class="num">5</div><div><h1>ขายสินค้า</h1><p>หน้าที่ใช้บ่อยที่สุด ออกแบบให้กดน้อยและเร็ว<span class="mk">@@S05@@</span></p></div></div>
+
+  <figure class="w65"><img src="images/03-pos.jpg" alt=""><figcaption>เมนู ขายสินค้า: ซ้ายคือสินค้า ขวาคือรายการในบิล</figcaption></figure>
+
+  <h2><span class="no">5.1</span>ใส่สินค้าลงบิลได้ 4 วิธี</h2>
+  <table>
+    <tr><th style="width:30%">วิธี</th><th>ทำอย่างไร</th></tr>
+    <tr><td class="key">1. แตะรูปสินค้า</td><td>แตะหรือคลิกที่รูป กดซ้ำเพื่อเพิ่มจำนวน กดแถบหมวดหมู่ด้านบนเพื่อหาเร็วขึ้น</td></tr>
+    <tr><td class="key">2. พิมพ์ค้นหา</td><td>พิมพ์ชื่อหรือรหัสสินค้าในช่องค้นหา แล้วกด <kbd>Enter</kbd></td></tr>
+    <tr><td class="key">3. เครื่องยิงบาร์โค้ด</td><td>ยิงได้เลย สินค้าเข้าบิลทันที (ช่องค้นหาต้องมีเคอร์เซอร์กะพริบอยู่ ถ้าไม่มี กด <kbd>F2</kbd>)</td></tr>
+    <tr><td class="key">4. สแกนด้วยกล้อง</td><td>กดปุ่ม <span class="ui">สแกน</span> หรือ <kbd>F4</kbd> แล้วส่องบาร์โค้ดหรือ QR ให้กล้องเห็น</td></tr>
+  </table>
+
+  <h2><span class="no">5.2</span>แก้รายการในบิล</h2>
+  <ul>
+    <li>ปุ่ม <b>–</b> และ <b>+</b> เปลี่ยนจำนวน ลดจนเหลือ 0 สินค้าจะออกจากบิล</li>
+    <li>ปุ่ม <span class="ui">ล้าง</span> มุมขวาบน ล้างรายการทั้งบิล</li>
+    <li><b>ส่วนลดท้ายบิล</b> ใส่เป็นจำนวนบาท เจ้าของร้านใส่ได้เสมอ พนักงานใส่ได้เมื่อเจ้าของร้านเปิดให้ (บทที่ 3.4)</li>
+    <li>ตัวเลข <b>เหลือ</b> ใต้สินค้าแต่ละชิ้นคือสต็อกตอนนี้ ถ้าสต็อกหมดจะขายไม่ได้ (เว้นแต่เปิด "ขายได้แม้สต็อกในระบบหมด")</li>
+  </ul>
+
+  <h2><span class="no">5.3</span>ปุ่มลัดบนคีย์บอร์ด</h2>
+  <div class="keys">
+    <div><kbd>F2</kbd><span>ไปที่ช่องค้นหา (พร้อมยิงบาร์โค้ด)</span></div>
+    <div><kbd>F4</kbd><span>เปิดกล้องสแกน</span></div>
+    <div><kbd>F9</kbd><span>ชำระเงิน / ขายบิลใหม่</span></div>
+    <div><kbd>Enter</kbd><span>ยืนยันชำระเงิน</span></div>
+    <div><kbd>Esc</kbd><span>ปิดหน้าต่าง หรือยกเลิก</span></div>
+  </div>
+  <p class="small"><b>เคล็ดลับขายเร็ว:</b> ยิงบาร์โค้ด → <kbd>F9</kbd> → พิมพ์เงินที่รับมา → <kbd>Enter</kbd> → <kbd>F9</kbd> ขายบิลต่อไป ไม่ต้องแตะเมาส์เลย</p>
+</section>
+
+<!-- ===================================================================== 6 -->
+<section class="chapter" id="c6">
+  <div class="chapter-head"><div class="num">6</div><div><h1>รับเงิน</h1><p>กด ชำระเงิน (หรือ F9) แล้วเลือกวิธีที่ลูกค้าจ่าย<span class="mk">@@S06@@</span></p></div></div>
+
+  <h2><span class="no">6.1</span>เงินสด</h2>
+  <div class="row s">
+    <figure><img src="images/c-pay-cash.jpg" alt=""></figure>
+    <div>
+      <ol class="steps">
+        <li>พิมพ์จำนวนเงินที่ลูกค้าให้มา หรือกดปุ่มด่วน เช่น <span class="ui">พอดี</span> <span class="ui">฿100</span> <span class="ui">฿500</span></li>
+        <li>ดู<b>เงินทอน</b>ตัวใหญ่สีเขียว</li>
+        <li>กด <span class="ui">ยืนยันชำระเงิน</span> หรือ <kbd>Enter</kbd></li>
+      </ol>
+      <p class="small muted">ถ้าไม่ใส่จำนวนเงินเลย = ลูกค้าจ่ายพอดี แป้นตัวเลขด้านขวาไว้ใช้กับจอสัมผัส</p>
+    </div>
+  </div>
+
+  <h2><span class="no">6.2</span>โอน / พร้อมเพย์</h2>
+  <div class="row s">
+    <figure><img src="images/c-pay-transfer.jpg" alt=""></figure>
+    <div>
+      <ol class="steps">
+        <li>เลือก <span class="ui">โอน / พร้อมเพย์</span> จะมี QR พร้อมยอดเงิน</li>
+        <li>ลูกค้าสแกนด้วยแอปธนาคาร ยอดเงินขึ้นเอง ลูกค้าไม่ต้องพิมพ์</li>
+        <li>เช็คในแอปธนาคารของร้านว่าเงินเข้าแล้วจริง</li>
+        <li>กด <span class="ui">ยืนยันชำระเงิน</span></li>
+      </ol>
+      <div class="warn"><b>โปรแกรมไม่รู้ว่าเงินเข้าหรือยัง</b><p>ต้องเช็คในแอปธนาคารของร้านเองทุกครั้ง อย่าเชื่อแค่สลิปที่ลูกค้ายื่นให้ดู เพราะสลิปปลอมได้</p></div>
+    </div>
+  </div>
+
+  <h2><span class="no">6.3</span>เงินสด + โอน (จ่ายผสม)</h2>
+  <div class="row s">
+    <figure><img src="images/c-pay-mixed.jpg" alt=""></figure>
+    <div>
+      <ol class="steps">
+        <li>เลือก <span class="ui">เงินสด + โอน</span></li>
+        <li>ช่องบน ใส่ยอดที่ลูกค้าจะโอน จะมี QR ของยอดนั้น</li>
+        <li>ช่องล่าง ใส่เงินสดที่รับมาสำหรับส่วนที่เหลือ โปรแกรมคิดเงินทอนให้</li>
+        <li>เช็คว่าเงินโอนเข้าแล้ว กด <span class="ui">ยืนยันชำระเงิน</span></li>
+      </ol>
+      <div class="info"><b>หลังยืนยัน</b><p>สต็อกถูกตัดทันที และโปรแกรมพาไปหน้าบิลเพื่อพิมพ์ใบเสร็จ (บทที่ 7)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== 7 -->
+<section class="chapter" id="c7">
+  <div class="chapter-head"><div class="num">7</div><div><h1>ใบเสร็จและบิลย้อนหลัง</h1><p>พิมพ์ใบเสร็จ พิมพ์ซ้ำ และยกเลิกบิล<span class="mk">@@S07@@</span></p></div></div>
+
+  <h2><span class="no">7.1</span>หน้าบิลหลังขาย</h2>
+  <figure class="w75"><img src="images/07-bill-slip.jpg" alt=""><figcaption>หน้าบิล แบบสลิป 80 มม.</figcaption></figure>
+  <ul>
+    <li>แถบสีเขียวบอกว่าขายสำเร็จ และเงินทอนเท่าไร</li>
+    <li>เลือกขนาด <span class="ui">สลิป 58 มม.</span> <span class="ui">สลิป 80 มม.</span> <span class="ui">A5</span> <span class="ui">A4</span> แล้วกด <span class="ui">พิมพ์</span></li>
+    <li>กด <span class="ui">ขายบิลใหม่ (F9)</span> เพื่อกลับไปขายต่อ</li>
+    <li>เลขที่บิล เช่น <b>261129-0009</b> อ่านว่า ปี ค.ศ. 20<b>26</b> เดือน <b>11</b> วันที่ <b>29</b> บิลที่ <b>9</b> ของวัน</li>
+  </ul>
+  <figure class="w75"><img src="images/08-bill-a4.jpg" alt=""><figcaption>แบบ A4 มีช่องลงชื่อผู้รับเงิน เหมาะกับลูกค้าบริษัท</figcaption></figure>
+
+  <h2><span class="no">7.2</span>ตั้งค่าตอนกดพิมพ์</h2>
+  <p>หน้าต่างพิมพ์ของเบราว์เซอร์จะขึ้นมา ตั้งค่าครั้งแรกตามนี้ (ครั้งต่อไปเบราว์เซอร์จำให้):</p>
+  <table>
+    <tr><th style="width:36%">ช่อง</th><th>ตั้งเป็น</th></tr>
+    <tr><td>Printer / Destination (เครื่องพิมพ์)</td><td>เครื่องพิมพ์ของร้าน หรือ Save as PDF ถ้าจะส่งใบเสร็จทาง LINE</td></tr>
+    <tr><td>Margins (ระยะขอบ)</td><td>None (ไม่มี)</td></tr>
+    <tr><td>Scale (มาตราส่วน)</td><td>Default หรือ 100</td></tr>
+    <tr><td>Headers and footers (หัวและท้ายกระดาษ)</td><td>เอาเครื่องหมายถูกออก</td></tr>
+    <tr><td>Paper size (ขนาดกระดาษ)</td><td>เครื่องพิมพ์สลิป: 58 หรือ 80 มม. ให้ตรงกับกระดาษที่ใส่</td></tr>
+  </table>
+
+  <h2><span class="no">7.3</span>บิลย้อนหลัง</h2>
+  <figure class="w55"><img src="images/09-bills.jpg" alt=""><figcaption>เมนู บิลขาย</figcaption></figure>
+  <ul>
+    <li>เลือกวันที่ กรอง <span class="ui">ทั้งหมด</span> <span class="ui">ชำระแล้ว</span> <span class="ui">ยกเลิก</span> หรือค้นหาเลขที่บิล</li>
+    <li>คลิกที่บิลเพื่อเปิดดูและพิมพ์ซ้ำ</li>
+    <li>ด้านบนบอกยอดขายของวันนั้นและจำนวนบิล</li>
+    <li>พนักงานเห็นเฉพาะบิลของวันนี้ และไม่เห็นยอดรวม</li>
+  </ul>
+
+  <h2><span class="no">7.4</span>ยกเลิกบิล (เฉพาะเจ้าของร้าน)</h2>
+  <div class="row l">
+    <figure><img src="images/c-void.jpg" alt=""></figure>
+    <div>
+      <ol class="steps">
+        <li>เปิดบิลที่ต้องการ กด <span class="ui">ยกเลิกบิล</span></li>
+        <li>ใส่เหตุผล เช่น ลูกค้าเปลี่ยนใจ หรือคิดเงินผิด</li>
+        <li>กด <span class="ui">ยืนยันยกเลิกบิล</span></li>
+      </ol>
+      <p>สินค้าคืนเข้าสต็อกเอง บิลยังอยู่ในระบบ (สถานะ ยกเลิก) แต่ไม่นับในยอดขาย</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== 8 -->
+<section class="chapter" id="c8">
+  <div class="chapter-head"><div class="num">8</div><div><h1>สรุปยอดขาย</h1><p>ดูว่าขายได้เท่าไร กำไรเท่าไร อะไรขายดี (เฉพาะเจ้าของร้าน)<span class="mk">@@S08@@</span></p></div></div>
+
+  <figure class="w70"><img src="images/16-reports-month.jpg" alt=""><figcaption>เมนู สรุปยอด แบบรายเดือน</figcaption></figure>
+  <ol class="steps">
+    <li>ไปที่เมนู <span class="ui">สรุปยอด</span></li>
+    <li>เลือก <span class="ui">รายวัน</span> <span class="ui">รายเดือน</span> หรือ <span class="ui">รายปี</span> แล้วเลือกวัน เดือน หรือปีที่ต้องการ</li>
+    <li>กด <span class="ui">พิมพ์ใบสรุป</span> ถ้าต้องการพิมพ์ลงกระดาษ A4</li>
+  </ol>
+  <table>
+    <tr><th style="width:30%">ตัวเลข</th><th>ความหมาย</th></tr>
+    <tr><td>ยอดขายสุทธิ</td><td>เงินที่ขายได้ หลังหักส่วนลด ไม่รวมบิลที่ยกเลิก</td></tr>
+    <tr><td>กำไรขั้นต้น</td><td>ยอดขาย ลบ ต้นทุนของสินค้าที่ขายไป (ยังไม่หักค่าเช่า ค่าไฟ ค่าแรง) สินค้าที่ไม่ได้ใส่ต้นทุน โปรแกรมจะคิดต้นทุนเป็น 0 กำไรจะสูงเกินจริง</td></tr>
+    <tr><td>จำนวนบิล</td><td>จำนวนครั้งที่ขาย และยอดเฉลี่ยต่อบิล</td></tr>
+    <tr><td>จำนวนชิ้นที่ขาย</td><td>รวมทุกสินค้า</td></tr>
+    <tr><td>เงินสด / เงินโอน</td><td>แยกว่าได้เงินสดเท่าไร โอนเท่าไร ใช้เทียบกับเงินในลิ้นชักและในบัญชี</td></tr>
+    <tr><td>ต้นทุนสินค้าที่ขาย</td><td>ต้นทุนรวมของของที่ขายไป และส่วนลดรวม</td></tr>
+    <tr><td>บิลที่ยกเลิก</td><td>จำนวนและยอดเงินของบิลที่ยกเลิก</td></tr>
+  </table>
+  <ul>
+    <li><b>กราฟ</b> แบบรายวันแสดงยอดแต่ละชั่วโมง (รู้ว่าช่วงไหนลูกค้าเยอะ) แบบรายเดือนแสดงแต่ละวัน แบบรายปีแสดงแต่ละเดือน</li>
+    <li><b>สินค้าขายดี</b> ใช้ดูว่าควรสั่งอะไรเพิ่ม <b>สินค้าขายไม่ดี</b> ใช้ตัดสินใจจัดโปรโมชัน หรือเลิกสั่ง</li>
+  </ul>
+</section>
+
+<!-- ===================================================================== 9 -->
+<section class="chapter" id="c9">
+  <div class="chapter-head"><div class="num">9</div><div><h1>บัญชีพนักงาน</h1><p>ไม่ต้องบอกรหัสเจ้าของร้านให้ใคร<span class="mk">@@S09@@</span></p></div></div>
+
+  <div class="row ti">
+    <div><p>ให้พนักงานแต่ละคนมีชื่อผู้ใช้และรหัสผ่านของตัวเอง บิลทุกใบจะบันทึกว่าใครขาย และพนักงานเห็นเฉพาะสิ่งที่จำเป็น</p><p>หน้าจอของพนักงานจะมีแค่เมนู <span class="ui">ขายสินค้า</span> <span class="ui">บิลขาย</span> และ <span class="ui">ตั้งค่า</span> (ภาพขวา)</p></div>
+    <figure><img src="images/21-staff-pos.jpg" alt=""><figcaption>หน้าจอของพนักงาน</figcaption></figure>
+  </div>
+
+  <h2><span class="no">9.1</span>เพิ่มพนักงาน</h2>
+  <div class="row r">
+    <figure><img src="images/c-set-staff.jpg" alt=""><figcaption>ตั้งค่า → พนักงาน</figcaption></figure>
+    <div>
+      <ol class="steps">
+        <li>ไปที่ <span class="ui">ตั้งค่า</span> หัวข้อ <b>พนักงาน</b></li>
+        <li>กรอกชื่อพนักงาน ชื่อผู้ใช้ (ภาษาอังกฤษหรือตัวเลข) และรหัสผ่าน (8 ตัวขึ้นไป)</li>
+        <li>กด <span class="ui">เพิ่มพนักงาน</span> แล้วบอกชื่อผู้ใช้และรหัสผ่านให้พนักงาน ให้พนักงานเข้าระบบแล้วเปลี่ยนรหัสผ่านเองที่ <span class="ui">ตั้งค่า</span> → <span class="ui">บัญชีผู้ใช้</span></li>
+      </ol>
+    </div>
+  </div>
+  <ul>
+    <li><span class="ui">ตั้งรหัสใหม่</span> เมื่อพนักงานลืมรหัสผ่าน</li>
+    <li><span class="ui">ปิดใช้งาน</span> เมื่อพนักงานลาออกหรือพักงาน เข้าระบบไม่ได้ทันที แต่ประวัติการขายยังอยู่ เปิดกลับได้</li>
+    <li>รูปถังขยะ ลบบัญชีพนักงาน</li>
+  </ul>
+
+  <h2><span class="no">9.2</span>พนักงานทำอะไรได้บ้าง</h2>
+  <table>
+    <tr><th class="yes" style="width:50%">พนักงานทำได้</th><th class="no">พนักงานทำไม่ได้</th></tr>
+    <tr><td>ขายสินค้า รับเงิน พิมพ์บิล</td><td>ดูยอดขายรวม กำไร และราคาทุน</td></tr>
+    <tr><td>ดูบิลของวันนี้ (พิมพ์ซ้ำให้ลูกค้าได้)</td><td>ยกเลิกบิล เพิ่มหรือแก้สินค้า แก้สต็อก</td></tr>
+    <tr><td>เปลี่ยนรหัสผ่านของตัวเอง</td><td>ตั้งค่าร้าน สำรองหรือกู้คืนข้อมูล และให้ส่วนลด (เจ้าของร้านเปิดให้ใส่ส่วนลดได้)</td></tr>
+  </table>
+</section>
+
+<!-- ===================================================================== 10 -->
+<section class="chapter" id="c10">
+  <div class="chapter-head"><div class="num">10</div><div><h1>สำรองข้อมูลและย้ายเครื่อง</h1><p>สิ่งที่สำคัญที่สุด ทำอย่างน้อยสัปดาห์ละครั้ง<span class="mk">@@S10@@</span></p></div></div>
+
+  <p>ถ้าคอมพิวเตอร์เสีย ฮาร์ดดิสก์พัง หรือติดไวรัส ข้อมูลสินค้าและยอดขายทั้งหมดอาจหายไป ไฟล์สำรองข้อมูลช่วยให้กู้คืนได้ทั้งหมด ถ้ายังไม่เคยสำรอง หรือไม่ได้สำรองนานเกิน 7 วัน จะมีแถบสีเหลืองเตือนอยู่ด้านบนของโปรแกรม (กด <span class="ui">สำรองตอนนี้</span> ที่แถบนั้นได้เลย)</p>
+  <figure class="w80"><img src="images/c-set-backup.jpg" alt=""><figcaption>ตั้งค่า → สำรองข้อมูล (เข้ารหัส)</figcaption></figure>
+
+  <h2><span class="no">10.1</span>ตั้งรหัสสำรองข้อมูล (ครั้งแรกครั้งเดียว)</h2>
+  <p>ไปที่ <span class="ui">ตั้งค่า</span> หัวข้อ <b>สำรองข้อมูล (เข้ารหัส)</b> ตั้งรหัสอย่างน้อย 10 ตัว ควรต่างจากรหัสเข้าระบบ แล้ว<b>จดเก็บไว้ในที่ปลอดภัย</b> รหัสนี้ใช้ล็อกไฟล์สำรอง</p>
+
+  <h2><span class="no">10.2</span>ดาวน์โหลดไฟล์สำรอง</h2>
+  <div class="row l">
+    <figure><img src="images/c-backup-download.jpg" alt=""><figcaption>ใส่รหัสสำรองข้อมูลทุกครั้ง</figcaption></figure>
+    <div>
+      <ol class="steps">
+        <li>กด <span class="ui">ดาวน์โหลดไฟล์สำรองข้อมูล</span></li>
+        <li>ใส่รหัสสำรองข้อมูล แล้วกด <span class="ui">เข้ารหัสและดาวน์โหลด</span></li>
+        <li>จะได้ไฟล์นามสกุล <span class="file">.stkbak</span> ในโฟลเดอร์ Downloads</li>
+        <li>คัดลอกไฟล์ไปเก็บนอกเครื่อง เช่น แฟลชไดรฟ์ Google Drive หรือ LINE Keep</li>
+      </ol>
+    </div>
+  </div>
+  <div class="info"><b>ไฟล์สำรองปลอดภัยแค่ไหน</b><p>ข้อมูลในไฟล์ถูกเข้ารหัสแบบ AES-256 (มาตรฐานเดียวกับที่ธนาคารใช้) คนที่ไม่มีรหัสเปิดอ่านไม่ได้ แม้จะมีโปรแกรม Stock POS เหมือนกันก็ตาม จึงเก็บไว้บน Google Drive หรือ LINE ได้อย่างสบายใจ</p></div>
+  <div class="danger"><b>ลืมรหัสสำรองข้อมูล = เปิดไฟล์สำรองนั้นไม่ได้อีกเลย</b><p>ไม่มีใครกู้ให้ได้ แม้แต่ผู้พัฒนาโปรแกรม จดรหัสไว้ให้ดี</p></div>
+
+  <h2><span class="no">10.3</span>กู้คืนจากไฟล์สำรอง</h2>
+  <figure class="w70"><img src="images/c-restore.jpg" alt=""><figcaption>ขั้นแรกของการกู้คืน: สำรองข้อมูลปัจจุบันก่อน</figcaption></figure>
+  <ol class="steps">
+    <li>กด <span class="ui">อัปโหลดไฟล์สำรอง (กู้คืน)</span></li>
+    <li>โปรแกรมให้สำรองข้อมูลปัจจุบันก่อน: ใส่รหัสแล้วกด <span class="ui">สำรองข้อมูลตอนนี้</span> (หรือติ๊กว่าสำรองไว้แล้ว) แล้วกด <span class="ui">ถัดไป</span></li>
+    <li>เลือกไฟล์ <span class="file">.stkbak</span> ใส่รหัสของไฟล์นั้น แล้วกด <span class="ui">กู้คืนข้อมูลจากไฟล์นี้</span></li>
+    <li>ข้อมูลทั้งหมด (สินค้า สต็อก บิล การตั้งค่าร้าน) จะถูกแทนที่ด้วยข้อมูลในไฟล์ กด <span class="ui">เสร็จสิ้น</span></li>
+  </ol>
+  <div class="tip"><b>มีสำเนาให้อีกชั้น</b><p>ก่อนเขียนทับ โปรแกรมเก็บสำเนาข้อมูลเดิมไว้ในโฟลเดอร์ <span class="file">data\backups</span> ให้อัตโนมัติ ดูได้ที่หัวข้อ "สำเนาอัตโนมัติก่อนกู้คืน"</p></div>
+
+  <h2><span class="no">10.4</span>ย้ายไปคอมพิวเตอร์เครื่องใหม่</h2>
+  <ol class="steps">
+    <li>เครื่องเก่า: ดาวน์โหลดไฟล์สำรองล่าสุด</li>
+    <li>เครื่องใหม่: ติดตั้งตามบทที่ 2 แล้วสร้างบัญชีเจ้าของร้าน</li>
+    <li>เครื่องใหม่: ตั้งรหัสสำรองข้อมูล แล้วกู้คืนจากไฟล์ (ใส่รหัสของไฟล์จากเครื่องเก่า)</li>
+    <li>เพิ่มบัญชีพนักงานใหม่ในเครื่องใหม่ (ไฟล์สำรองเก็บข้อมูลร้าน แต่ไม่เก็บบัญชีผู้ใช้)</li>
+  </ol>
+  <p class="small muted">อีกวิธี: ปิดโปรแกรมทั้งสองเครื่อง แล้วคัดลอกทั้งโฟลเดอร์ <span class="file">data</span> จากเครื่องเก่าไปวางแทนในเครื่องใหม่ (ได้บัญชีผู้ใช้ไปด้วย)</p>
+
+  <h2><span class="no">10.5</span>อัปเดตเป็นเวอร์ชันใหม่</h2>
+  <ol class="steps">
+    <li>สำรองข้อมูลก่อน แล้วปิดโปรแกรม</li>
+    <li>แตกไฟล์เวอร์ชันใหม่ไว้อีกโฟลเดอร์</li>
+    <li>คัดลอกโฟลเดอร์ <span class="file">data</span> จากเวอร์ชันเก่า ไปวางข้างโปรแกรมของเวอร์ชันใหม่ (ข้างไฟล์ที่ใช้เปิด)</li>
+    <li>เปิดโปรแกรมเวอร์ชันใหม่ ข้อมูลเดิมอยู่ครบ</li>
+  </ol>
+</section>
+
+<!-- ===================================================================== 11 -->
+<section class="chapter" id="c11">
+  <div class="chapter-head"><div class="num">11</div><div><h1>ที่เก็บข้อมูล: ในเครื่อง หรือ Supabase</h1><p>ร้านส่วนใหญ่ใช้แบบในเครื่องก็พอ<span class="mk">@@S11@@</span></p></div></div>
+
+  <figure class="w80"><img src="images/c-set-database.jpg" alt=""><figcaption>ตั้งค่า → ที่เก็บข้อมูล</figcaption></figure>
+  <table>
+    <tr><th style="width:18%"></th><th style="width:41%">ในเครื่อง (ค่าเริ่มต้น)</th><th>Supabase (บนอินเทอร์เน็ต)</th></tr>
+    <tr><td><b>เก็บที่ไหน</b></td><td>ไฟล์ <span class="file">stock.db</span> ในโฟลเดอร์ <span class="file">data</span> กด <span class="ui">เปิดโฟลเดอร์ข้อมูล</span> เพื่อดูได้</td><td>ฐานข้อมูล PostgreSQL บนเซิร์ฟเวอร์ของ Supabase</td></tr>
+    <tr><td><b>อินเทอร์เน็ต</b></td><td>ไม่ต้องใช้</td><td>ต้องมีตลอดเวลา ถ้าอินเทอร์เน็ตหลุดจะขายไม่ได้</td></tr>
+    <tr><td><b>ความเร็ว</b></td><td>เร็วที่สุด</td><td>ช้ากว่าเล็กน้อย ขึ้นกับอินเทอร์เน็ต</td></tr>
+    <tr><td><b>เหมาะกับ</b></td><td>ร้านที่ใช้คอมเครื่องเดียว</td><td>อยากให้ข้อมูลอยู่บนอินเทอร์เน็ต เผื่อคอมพัง หรือใช้หลายเครื่องร่วมกัน</td></tr>
+    <tr><td><b>ค่าใช้จ่าย</b></td><td>ฟรี</td><td>มีแพ็กเกจฟรี แต่มีขีดจำกัดพื้นที่และเงื่อนไขการใช้งาน ตรวจสอบล่าสุดที่ supabase.com</td></tr>
+  </table>
+  <div class="warn"><b>ไม่ว่าแบบไหน ก็ต้องสำรองข้อมูล</b><p>แบบในเครื่อง ข้อมูลอยู่ในคอมเครื่องเดียว แบบ Supabase ก็อาจลบผิดหรือบัญชีมีปัญหาได้ ดาวน์โหลดไฟล์สำรองเก็บไว้เสมอ (บทที่ 10)</p></div>
+
+  <h2><span class="no">11.1</span>วิธีเชื่อมต่อ Supabase</h2>
+  <div class="row r">
+    <figure><img src="images/c-set-database-howto.jpg" alt=""><figcaption>กด "วิธีเอา connection string จาก Supabase" เพื่อดูวิธีในโปรแกรม</figcaption></figure>
+    <div>
+      <ol class="steps">
+        <li>สมัครหรือเข้าสู่ระบบที่ <b>supabase.com</b> แล้วสร้าง Project ใหม่ ตั้งรหัสผ่านฐานข้อมูลแล้วจดไว้ (Region เลือก Singapore จะเร็วที่สุดสำหรับไทย)</li>
+        <li>ในหน้าโปรเจกต์ กดปุ่ม <b>Connect</b> ด้านบน</li>
+        <li>เลือกแบบ <b>Session pooler</b> แล้วคัดลอก URI</li>
+        <li>ในโปรแกรม: <span class="ui">ตั้งค่า</span> → <b>ที่เก็บข้อมูล</b> วางในช่อง <b>Connection string</b> แล้วแก้ <span class="file">[YOUR-PASSWORD]</span> เป็นรหัสผ่านฐานข้อมูล</li>
+        <li>กด <span class="ui">ทดสอบการเชื่อมต่อ</span> แล้วกด <span class="ui">เชื่อมต่อและใช้งาน</span> โปรแกรมสร้างตารางให้เอง</li>
+      </ol>
+    </div>
+  </div>
+  <div class="info"><b>ข้อมูลเดิมในเครื่องไม่ถูกย้ายไปเอง</b><p>ถ้าอยากย้ายข้อมูลที่มีอยู่ขึ้น Supabase: ดาวน์โหลดไฟล์สำรองก่อน → เชื่อมต่อ Supabase → กู้คืนจากไฟล์สำรอง ถ้าอยากกลับมาใช้แบบในเครื่อง กด <span class="ui">ใช้แบบออฟไลน์</span> ไฟล์ในเครื่องยังอยู่ครบ</p></div>
+  <div class="info"><b>บัญชีผู้ใช้อยู่ในเครื่องเสมอ</b><p>ชื่อผู้ใช้และรหัสผ่านเก็บในคอมแต่ละเครื่อง ไม่ได้อยู่บน Supabase ถ้าใช้หลายเครื่อง ต้องสร้างบัญชีในแต่ละเครื่อง</p></div>
+</section>
+
+<!-- ===================================================================== 12 -->
+<section class="chapter" id="c12">
+  <div class="chapter-head"><div class="num">12</div><div><h1>แท็บเล็ต มือถือ และอุปกรณ์เสริม</h1><p>ไม่บังคับ ใช้เมื่อต้องการ<span class="mk">@@S12@@</span></p></div></div>
+
+  <h2><span class="no">12.1</span>ใช้แท็บเล็ตหรือมือถือเป็นเครื่องขายเพิ่ม</h2>
+  <div class="row ll">
+    <div>
+      <ol class="steps">
+        <li>ที่คอมพิวเตอร์หลัก ปิดโปรแกรมก่อน แล้วเปิดใหม่ด้วยไฟล์ <span class="file">start-tablet.bat</span> (มีในทั้งสองโฟลเดอร์ ให้ใช้ไฟล์ในโฟลเดอร์เดียวกับที่ใช้ประจำ)</li>
+        <li>ครั้งแรก Windows จะถามเรื่อง Firewall ให้ติ๊ก <b>Private networks</b> แล้วกด <b>Allow access</b> (อนุญาต)</li>
+        <li>หน้าต่างสีดำจะบอกที่อยู่สำหรับแท็บเล็ต เช่น <span class="file">http://192.168.1.20:3000</span> (ส่วนใหญ่ขึ้นต้นด้วย 192.168)</li>
+        <li>ที่แท็บเล็ตหรือมือถือ ต่อ Wi-Fi วงเดียวกับคอมพิวเตอร์ เปิด Chrome หรือ Safari แล้วพิมพ์ที่อยู่นั้น</li>
+        <li>เข้าระบบ (แนะนำให้ใช้บัญชีพนักงาน) แล้วขายได้เลย</li>
+      </ol>
+      <div class="console"><div class="bar"><i></i><i></i><i></i><span>start-tablet.bat</span></div><pre>
+  <span class="hl">Stock POS พร้อมใช้งาน  http://localhost:3000</span>
+  ...
+  แท็บเล็ต/มือถือในวง Wi-Fi เดียวกัน เปิดเว็บ: <span class="you">http://192.168.1.20:3000</span>
+  <span class="warnc">⚠️  เปิดให้เครื่องอื่นเข้าแบบ http: ข้อมูลที่ส่งผ่าน Wi-Fi ไม่ได้เข้ารหัส ...</span></pre></div>
+    </div>
+    <figure><img src="images/22-phone-pos.jpg" alt=""><figcaption>หน้าขายบนมือถือ</figcaption></figure>
+  </div>
+  <div class="warn"><b>ข้อจำกัดของโหมดแท็บเล็ต</b>
+    <ul>
+      <li>คอมพิวเตอร์หลักต้องเปิดโปรแกรมไว้ตลอด แท็บเล็ตใช้ข้อมูลชุดเดียวกับคอมพิวเตอร์</li>
+      <li>กล้องบนแท็บเล็ตใช้สแกนไม่ได้ เพราะเบราว์เซอร์อนุญาตกล้องเฉพาะการเชื่อมต่อแบบปลอดภัย (https) ให้ใช้การแตะ การค้นหา หรือเครื่องยิงบาร์โค้ดแบบ Bluetooth แทน</li>
+      <li>ข้อมูลที่ส่งผ่าน Wi-Fi ไม่ได้เข้ารหัส ใช้ Wi-Fi ของร้านที่มีรหัสผ่าน และอย่าให้ลูกค้าใช้ Wi-Fi วงเดียวกัน</li>
+      <li>นักพัฒนาตั้งค่า https ได้ (ดู README.md หัวข้อแท็บเล็ต)</li>
+    </ul>
+  </div>
+
+  <h2><span class="no">12.2</span>เครื่องยิงบาร์โค้ด</h2>
+  <ul>
+    <li>แบบ USB: เสียบแล้วใช้ได้เลย ไม่ต้องลงโปรแกรม เครื่องยิงทำงานเหมือนคีย์บอร์ดที่พิมพ์รหัสแล้วกด Enter ให้</li>
+    <li>แบบไร้สายหรือ Bluetooth: จับคู่กับคอมหรือแท็บเล็ตตามคู่มือของเครื่อง แล้วใช้ได้เหมือนกัน</li>
+    <li>ถ้ายิงแล้วสินค้าไม่เข้าบิล ให้กด <kbd>F2</kbd> ก่อน และตรวจว่าเครื่องยิงตั้งให้ส่ง Enter หลังยิง (ส่วนใหญ่ตั้งมาแล้ว)</li>
+  </ul>
+
+  <h2><span class="no">12.3</span>เครื่องพิมพ์</h2>
+  <table>
+    <tr><th style="width:32%">ชนิด</th><th>เลือกขนาดในโปรแกรม</th></tr>
+    <tr><td>เครื่องพิมพ์สลิป (ความร้อน) 58 มม.</td><td><span class="ui">สลิป 58 มม.</span> กระดาษแคบ เหมาะกับร้านเล็ก</td></tr>
+    <tr><td>เครื่องพิมพ์สลิป (ความร้อน) 80 มม.</td><td><span class="ui">สลิป 80 มม.</span> ขนาดมาตรฐานร้านค้า</td></tr>
+    <tr><td>เครื่องพิมพ์ธรรมดา (อิงค์เจ็ท เลเซอร์)</td><td><span class="ui">A5</span> หรือ <span class="ui">A4</span></td></tr>
+  </table>
+  <p>ติดตั้งไดรเวอร์จากผู้ผลิตเครื่องพิมพ์ให้เรียบร้อยก่อน แล้วตั้งค่าตอนพิมพ์ตามบทที่ 7.2 ตั้งขนาดเริ่มต้นได้ที่ <span class="ui">ตั้งค่า</span> → <b>การขายและใบเสร็จ</b></p>
+
+  <h2><span class="no">12.4</span>กล้อง</h2>
+  <p>ใช้เว็บแคมหรือกล้องของโน้ตบุ๊ก กดปุ่ม <span class="ui">สแกน</span> หรือ <kbd>F4</kbd> ครั้งแรกเบราว์เซอร์จะถามสิทธิ์ใช้กล้อง ให้กด <b>Allow</b> (อนุญาต) ถือบาร์โค้ดให้นิ่งและมีแสงพอ</p>
+</section>
+
+<!-- ===================================================================== 13 -->
+<section class="chapter" id="c13">
+  <div class="chapter-head"><div class="num">13</div><div><h1>แก้ปัญหาที่พบบ่อย</h1><p>ไฟล์ช่วยเหลือ .bat อยู่ในโฟลเดอร์เดียวกับไฟล์ที่ใช้เปิดโปรแกรม<span class="mk">@@S13@@</span></p></div></div>
+
+  <div class="faq"><h3>เปิดโปรแกรมแล้ว เบราว์เซอร์ไม่เปิดเอง</h3><p>เปิด Edge หรือ Chrome แล้วพิมพ์ <span class="file">localhost:3000</span> ในช่องที่อยู่เว็บ</p></div>
+  <div class="faq"><h3>หน้าเว็บขึ้นว่า "ไม่สามารถเข้าถึงไซต์นี้" (This site can't be reached)</h3><p>หน้าต่างสีดำถูกปิดไปแล้ว ให้เปิดโปรแกรมใหม่ตามบทที่ 2</p></div>
+
+  <div class="faq"><h3>โปรแกรมค้าง หรือหน้าเว็บเปิดไม่ขึ้น</h3>
+    <p>ดับเบิลคลิก <span class="file">reset-program.bat</span> แล้วพิมพ์ <b>1</b> กด <kbd>Enter</kbd> โปรแกรมจะปิดแล้วเปิดใหม่ให้ ข้อมูลอยู่ครบ</p>
+    <div class="console"><div class="bar"><i></i><i></i><i></i><span>reset-program.bat</span></div><pre>
+  ==================================================
+    <span class="hl">รีเซ็ตโปรแกรม Stock POS</span>
+  ==================================================
+    โฟลเดอร์ข้อมูล: C:\StockPOS-v0.1.0\1-Windows-Program\data
+    ตอนนี้โปรแกรม:  เปิดอยู่ (พอร์ต 3000)
+
+    1   ปิดแล้วเปิดโปรแกรมใหม่
+        ใช้เมื่อโปรแกรมค้าง หรือหน้าเว็บเปิดไม่ขึ้น
+        ข้อมูลอยู่ครบทุกอย่าง
+
+    2   ล้างทุกอย่าง เริ่มใหม่เหมือนเพิ่งติดตั้ง
+        สินค้า บิล บัญชีผู้ใช้ และการตั้งค่า จะหายไปจากโปรแกรม
+        แต่ไม่ได้ลบทิ้งจริง ระบบย้ายไปเก็บไว้ในโฟลเดอร์ใหม่ เอากลับมาได้
+
+    0   ยกเลิก
+
+  เลือก 1, 2 หรือ 0 แล้วกด Enter: <span class="you">1</span></pre></div>
+  </div>
+
+  <div class="faq"><h3>อยากล้างทุกอย่าง เริ่มใหม่หมด</h3>
+    <p>ดับเบิลคลิก <span class="file">reset-program.bat</span> พิมพ์ <b>2</b> กด <kbd>Enter</kbd> แล้วพิมพ์คำว่า <b>RESET</b> (ตัวใหญ่) เพื่อยืนยัน โปรแกรมจะเปิดใหม่เหมือนเพิ่งติดตั้ง</p>
+    <p>ข้อมูลเดิม<b>ไม่ได้ถูกลบ</b> แต่ย้ายไปไว้ในโฟลเดอร์ชื่อ <span class="file">data-old-วันที่-เวลา</span> ถ้าอยากได้คืน: ปิดโปรแกรม ลบโฟลเดอร์ <span class="file">data</span> อันใหม่ แล้วเปลี่ยนชื่อ <span class="file">data-old-…</span> กลับเป็น <span class="file">data</span></p>
+  </div>
+
+  <div class="faq"><h3>เจ้าของร้านลืมรหัสผ่าน (มีรหัสกู้คืน)</h3>
+    <div class="row r" style="margin:0">
+      <figure style="margin:0"><img src="images/c-forgot.jpg" alt=""></figure>
+      <div>
+        <ol class="steps">
+          <li>หน้าเข้าสู่ระบบ กด <span class="ui">ลืมรหัสผ่าน?</span></li>
+          <li>ใส่ชื่อผู้ใช้ รหัสกู้คืน 16 ตัว และรหัสผ่านใหม่</li>
+          <li>กด <span class="ui">ตั้งรหัสผ่านใหม่</span></li>
+          <li>จะได้<b>รหัสกู้คืนชุดใหม่</b> (ชุดเดิมใช้ไม่ได้แล้ว) จดเก็บไว้อีกครั้ง</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="faq"><h3>เจ้าของร้านลืมทั้งรหัสผ่านและรหัสกู้คืน</h3>
+    <p>ที่คอมพิวเตอร์ของร้าน ดับเบิลคลิก <span class="file">reset-password.bat</span> พิมพ์ <b>y</b> แล้วกด <kbd>Enter</kbd> จะได้รหัสผ่านชั่วคราวและรหัสกู้คืนใหม่ ข้อมูลร้านไม่หาย</p>
+    <div class="console"><div class="bar"><i></i><i></i><i></i><span>reset-password.bat</span></div><pre>
+  <span class="hl">รีเซ็ตรหัสผ่าน Stock POS</span>
+  โฟลเดอร์ข้อมูล: C:\StockPOS-v0.1.0\1-Windows-Program\data
+
+  - owner (คุณสมใจ, เจ้าของร้าน)
+
+  ตั้งรหัสผ่านชั่วคราวใหม่ให้ "owner" ใช่ไหม? พิมพ์ y แล้วกด Enter: <span class="you">y</span>
+
+  เรียบร้อย
+    ชื่อผู้ใช้         owner
+    รหัสผ่านชั่วคราว   <span class="hl">k7mq-x2pd-9wze</span>
+    รหัสกู้คืนใหม่      <span class="hl">7QXK-M3PD-H9WZ-R2TB</span>
+
+  1. เข้าสู่ระบบด้วยรหัสผ่านชั่วคราว แล้วเปลี่ยนรหัสผ่านที่ ตั้งค่า > บัญชีผู้ใช้
+  2. จดรหัสกู้คืนเก็บไว้ ครั้งหน้าถ้าลืมรหัสผ่าน ใช้ที่หน้าเข้าสู่ระบบ > ลืมรหัสผ่าน</pre></div>
+    <p class="small muted">ไฟล์นี้ใช้ได้เฉพาะคนที่นั่งอยู่หน้าคอมพิวเตอร์ของร้าน จึงควรตั้งรหัสผ่าน Windows ไว้ด้วย (บทที่ 14) ถ้ามีหลายบัญชี โปรแกรมจะถามชื่อผู้ใช้ก่อน</p>
+  </div>
+
+  <div class="faq"><h3>พนักงานลืมรหัสผ่าน</h3><p>เจ้าของร้านไปที่ <span class="ui">ตั้งค่า</span> → <b>พนักงาน</b> กด <span class="ui">ตั้งรหัสใหม่</span> ที่ชื่อพนักงานคนนั้น</p></div>
+  <div class="faq"><h3>ลืมรหัสสำรองข้อมูล</h3><p><span class="ui">ตั้งค่า</span> → <b>สำรองข้อมูล</b> → <span class="ui">เปลี่ยนรหัสสำรองข้อมูล</span> → กด <b>ลืมรหัสสำรองข้อมูลเดิม?</b> แล้วใช้รหัสผ่านเข้าระบบแทน ตั้งรหัสใหม่แล้ว<b>สำรองข้อมูลใหม่ทันที</b> (ไฟล์สำรองเก่ายังต้องใช้รหัสเดิมเปิด)</p></div>
+  <div class="faq"><h3>ใส่รหัสผ่านผิดหลายครั้ง แล้วเข้าระบบไม่ได้</h3><p>ระบบล็อกชั่วคราวเพื่อกันคนแอบเดารหัส รอ 5 นาทีแล้วลองใหม่ ถ้าผิดซ้ำอีก เวลารอจะนานขึ้นเรื่อยๆ สูงสุด 1 ชั่วโมง</p></div>
+  <div class="faq"><h3>Windows บล็อก stock-pos.exe หรือขึ้นว่า "ยังไม่ได้ติดตั้ง Bun ในเครื่องนี้"</h3><p>ใช้วิธีที่ 2 และติดตั้ง Bun ตามบทที่ 2.4</p></div>
+  <div class="faq"><h3>ขายไม่ได้ ขึ้นว่า "เหลือในสต็อกเพียง …"</h3><p>สต็อกในระบบไม่พอ ให้ <span class="ui">รับเข้า</span> หรือ <span class="ui">นับสต็อก</span> ให้ตรงกับของจริง หรือเปิดตัวเลือก "ขายได้แม้สต็อกในระบบหมด" (บทที่ 3.4)</p></div>
+  <div class="faq"><h3>QR พร้อมเพย์ไม่ขึ้น</h3><p>ยังไม่ได้ใส่เลขพร้อมเพย์ ไปที่ <span class="ui">ตั้งค่า</span> → <b>การขายและใบเสร็จ</b></p></div>
+  <div class="faq"><h3>พิมพ์ใบเสร็จแล้วตัวหนังสือเล็ก ขาด หรือมีหัวกระดาษแปลกๆ</h3><p>ตรวจการตั้งค่าตอนพิมพ์ตามบทที่ 7.2: ขอบกระดาษ None, Scale 100 และปิด Headers and footers</p></div>
+  <div class="faq"><h3>กล้องไม่ทำงาน</h3><p>กดไอคอนกล้องที่แถบที่อยู่เว็บแล้วเลือกอนุญาต ปิดโปรแกรมอื่นที่ใช้กล้องอยู่ เช่น LINE หรือ Zoom ถ้าใช้บนแท็บเล็ตผ่าน Wi-Fi กล้องจะใช้ไม่ได้ (บทที่ 12.1)</p></div>
+</section>
+
+<!-- ===================================================================== 14 -->
+<section class="chapter" id="c14">
+  <div class="chapter-head"><div class="num">14</div><div><h1>ความปลอดภัยที่ควรรู้</h1><p>โปรแกรมดูแลส่วนหนึ่ง อีกส่วนคุณต้องช่วยดูแล<span class="mk">@@S14@@</span></p></div></div>
+
+  <h2>สิ่งที่โปรแกรมทำให้แล้ว</h2>
+  <ul>
+    <li>รหัสผ่านถูกเก็บแบบแปลงกลับไม่ได้ ใครเปิดไฟล์ข้อมูลก็ไม่เห็นรหัสผ่าน</li>
+    <li>ใส่รหัสผ่านผิด 5 ครั้งจะถูกล็อกชั่วคราว กันการเดารหัส</li>
+    <li>รหัสผ่านที่ง่ายเกินไป เช่น 12345678 ตั้งไม่ได้</li>
+    <li>ไฟล์สำรองข้อมูลถูกเข้ารหัส ไม่มีรหัสเปิดไม่ได้</li>
+    <li>ปกติเปิดโปรแกรมได้เฉพาะจากคอมเครื่องนี้ เครื่องอื่นในเน็ตเวิร์กเข้าไม่ได้ (เว้นแต่เปิดด้วย start-tablet.bat)</li>
+    <li>พนักงานเห็นเฉพาะสิ่งที่จำเป็น ไม่เห็นต้นทุน กำไร และการตั้งค่า</li>
+    <li>ไม่ได้ใช้งานเกิน 7 วัน ต้องเข้าระบบใหม่</li>
+  </ul>
+
+  <h2>สิ่งที่คุณควรทำ</h2>
+  <ol class="steps">
+    <li><b>ตั้งรหัสผ่าน Windows</b> และล็อกหน้าจอทุกครั้งที่ลุกจากเครื่อง (กด <kbd>Windows</kbd> + <kbd>L</kbd>)</li>
+    <li><b>สำรองข้อมูลอย่างน้อยสัปดาห์ละครั้ง</b> และเก็บไฟล์ไว้นอกเครื่อง</li>
+    <li><b>เก็บรหัสกู้คืนและรหัสสำรองข้อมูล</b> ไว้ในที่ปลอดภัย แยกจากคอมพิวเตอร์</li>
+    <li><b>ให้พนักงานใช้บัญชีของตัวเอง</b> อย่าใช้บัญชีเจ้าของร้านร่วมกัน และปิดใช้งานบัญชีของคนที่ลาออกทันที</li>
+    <li><b>ใช้ Wi-Fi ที่มีรหัสผ่าน</b> ถ้าใช้โหมดแท็บเล็ต และไม่ให้ลูกค้าใช้วงเดียวกัน</li>
+    <li><b>ใช้โปรแกรมจากผู้แจกโดยตรง</b> ไม่ดาวน์โหลดจากเว็บที่ไม่รู้จัก</li>
+  </ol>
+  <div class="warn"><b>ไฟล์ข้อมูลในเครื่องไม่ได้เข้ารหัส</b><p>โฟลเดอร์ <span class="file">data</span> ไม่ได้ล็อกด้วยรหัส ใครที่ใช้คอมพิวเตอร์เครื่องนี้ได้ ก็คัดลอกไฟล์ข้อมูลออกไปได้ การตั้งรหัสผ่าน Windows จึงสำคัญมาก</p></div>
+</section>
+
+<!-- ===================================================================== 15 -->
+<section class="chapter" id="c15">
+  <div class="chapter-head"><div class="num">15</div><div><h1>สำหรับนักพัฒนา</h1><p>อยากแก้ไขหรือต่อยอดโปรแกรม เริ่มที่นี่<span class="mk">@@S15@@</span></p></div></div>
+
+  <p>ซอร์สโค้ดทั้งหมดอยู่ในโฟลเดอร์ <span class="file">2-Source-Code</span> เป็นโอเพนซอร์สแบบ MIT รายละเอียดโครงสร้าง ความปลอดภัย และไอเดียต่อยอดอยู่ในไฟล์ <span class="file">README.md</span></p>
+  <div class="info"><b>ใช้ฟรี แก้ไขต่อยอดได้</b><p>โปรแกรมนี้เป็นโอเพนซอร์สแบบ MIT ใช้ในร้าน แจกต่อ หรือนำไปพัฒนาต่อได้ (รายละเอียดในไฟล์ <span class="file">LICENSE</span>) โปรแกรมให้มาตามสภาพ ไม่มีการรับประกัน (ดูข้อตกลงการใช้งานในบทที่ 1) ผู้ใช้ควรสำรองข้อมูลเองสม่ำเสมอ</p></div>
+  <table>
+    <tr><th style="width:32%">ส่วน</th><th>ใช้อะไร</th></tr>
+    <tr><td>ตัวรันและเซิร์ฟเวอร์</td><td>Bun + ElysiaJS (TypeScript)</td></tr>
+    <tr><td>หน้าเว็บ</td><td>React + Tailwind CSS</td></tr>
+    <tr><td>ฐานข้อมูล</td><td>SQLite (ในเครื่อง) หรือ PostgreSQL / Supabase ผ่าน Bun.SQL ใช้คำสั่ง SQL ชุดเดียวกัน</td></tr>
+    <tr><td>ความปลอดภัย</td><td>Argon2id สำหรับรหัสผ่าน, AES-256-GCM + scrypt สำหรับไฟล์สำรอง</td></tr>
+  </table>
+  <table>
+    <tr><th style="width:32%">คำสั่ง</th><th>ทำอะไร</th></tr>
+    <tr><td><span class="file">bun install</span></td><td>ติดตั้งแพ็กเกจ (ครั้งแรก)</td></tr>
+    <tr><td><span class="file">bun run dev</span></td><td>โหมดพัฒนา แก้โค้ดแล้วหน้าเว็บอัปเดตเอง</td></tr>
+    <tr><td><span class="file">bun run start</span></td><td>เปิดโปรแกรมแบบใช้งานจริง (เหมือน start.bat ใช้ได้ทั้ง Windows, macOS, Linux)</td></tr>
+    <tr><td><span class="file">bun test</span></td><td>รันเทสต์ทั้งหมดกับ SQLite</td></tr>
+    <tr><td><span class="file">bun run test:pg</span></td><td>รันเทสต์ชุดเดียวกันกับ PostgreSQL</td></tr>
+    <tr><td><span class="file">bun run typecheck</span></td><td>ตรวจชนิดข้อมูล TypeScript</td></tr>
+    <tr><td><span class="file">bun run build</span></td><td>สร้างไฟล์ stock-pos.exe ไฟล์เดียว ในโฟลเดอร์ dist</td></tr>
+  </table>
+  <div class="info"><b>ตั้งค่าผ่านตัวแปรระบบ</b><p><span class="file">PORT</span> (ค่าเริ่มต้น 3000), <span class="file">HOST</span> (127.0.0.1 = เฉพาะเครื่องนี้, 0.0.0.0 = ให้แท็บเล็ตเข้าได้), <span class="file">DATA_DIR</span> หรือ <span class="file">--data=</span> (ย้ายโฟลเดอร์ข้อมูล), <span class="file">TLS_CERT</span> / <span class="file">TLS_KEY</span> (เปิด https), <span class="file">OPEN_BROWSER=0</span> (ไม่เปิดเบราว์เซอร์เอง)</p></div>
+  <div class="tip"><b>ถ้าจะแจกต่อแบบไม่ให้ Windows เตือน</b><p>ไฟล์ .exe ควรเซ็นด้วย code signing certificate และถ้าแก้ไขแล้วแจกต่อ ควรเปลี่ยนชื่อผู้ถือลิขสิทธิ์ในไฟล์ LICENSE เป็นของคุณ และแนบไฟล์ <span class="file">THIRD-PARTY-NOTICES.txt</span> ไปกับไฟล์ .exe ด้วย</p></div>
+</section>
+
+<!-- ===================================================================== appendix -->
+<section class="chapter" id="c16">
+  <div class="chapter-head"><div class="num">ก</div><div><h1>ภาคผนวก</h1><p>ปุ่มลัด และไฟล์ทั้งหมดในชุดนี้<span class="mk">@@S16@@</span></p></div></div>
+
+  <h2>ปุ่มลัด</h2>
+  <table>
+    <tr><th style="width:20%">ปุ่ม</th><th style="width:30%">หน้า</th><th>ทำอะไร</th></tr>
+    <tr><td><kbd>F2</kbd></td><td>ขายสินค้า</td><td>ไปที่ช่องค้นหา / พร้อมยิงบาร์โค้ด</td></tr>
+    <tr><td><kbd>F4</kbd></td><td>ขายสินค้า</td><td>เปิดกล้องสแกน</td></tr>
+    <tr><td><kbd>F9</kbd></td><td>ขายสินค้า / หน้าบิลหลังขาย</td><td>ชำระเงิน / ขายบิลใหม่</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>หน้าต่างรับเงิน</td><td>ยืนยันชำระเงิน</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>ทุกหน้าต่าง</td><td>ปิด / ยกเลิก</td></tr>
+  </table>
+
+  <h2>ไฟล์ในโฟลเดอร์ 1-Windows-Program</h2>
+  <table>
+    <tr><th style="width:32%">ไฟล์</th><th>ใช้ทำอะไร</th></tr>
+    <tr><td><span class="file">stock-pos.exe</span></td><td>เปิดโปรแกรม</td></tr>
+    <tr><td><span class="file">start-tablet.bat</span></td><td>เปิดโปรแกรมแบบให้แท็บเล็ตและมือถือในวง Wi-Fi เดียวกันใช้ได้</td></tr>
+    <tr><td><span class="file">reset-program.bat</span></td><td>โปรแกรมค้าง (เลือก 1) หรือล้างข้อมูลเริ่มใหม่ (เลือก 2)</td></tr>
+    <tr><td><span class="file">reset-password.bat</span></td><td>ลืมรหัสผ่านและไม่มีรหัสกู้คืน</td></tr>
+    <tr><td><span class="file">ข้อตกลงการใช้งาน.txt</span></td><td>ข้อตกลงการใช้งาน (เหมือนในบทที่ 1)</td></tr>
+    <tr><td><span class="file">LICENSE.txt</span></td><td>สัญญาอนุญาตแบบ MIT ของโปรแกรมนี้</td></tr>
+    <tr><td><span class="file">THIRD-PARTY-NOTICES.txt</span></td><td>ซอฟต์แวร์โอเพนซอร์สที่รวมอยู่ในโปรแกรม (Bun, React, ElysiaJS และอื่น ๆ) และสัญญาอนุญาตของแต่ละตัว</td></tr>
+    <tr><td><span class="file">data</span></td><td>สร้างขึ้นเองเมื่อเปิดครั้งแรก เก็บข้อมูลร้านทั้งหมด <b>ห้ามลบ</b></td></tr>
+  </table>
+
+  <h2>ไฟล์ในโฟลเดอร์ 2-Source-Code</h2>
+  <table>
+    <tr><th style="width:32%">ไฟล์</th><th>ใช้ทำอะไร</th></tr>
+    <tr><td><span class="file">start.bat</span></td><td>เปิดโปรแกรมด้วย Bun (วิธีที่ 2)</td></tr>
+    <tr><td><span class="file">start-tablet.bat</span></td><td>เหมือน start.bat แต่ให้แท็บเล็ตในวง Wi-Fi เดียวกันใช้ได้</td></tr>
+    <tr><td><span class="file">reset-program.bat</span></td><td>โปรแกรมค้าง หรือล้างข้อมูลเริ่มใหม่</td></tr>
+    <tr><td><span class="file">reset-password.bat</span></td><td>ลืมรหัสผ่านและไม่มีรหัสกู้คืน</td></tr>
+    <tr><td><span class="file">data</span></td><td>สร้างขึ้นเองเมื่อเปิดครั้งแรก เก็บข้อมูลร้าน <b>ห้ามลบ</b></td></tr>
+    <tr><td><span class="file">README.md</span></td><td>รายละเอียดสำหรับนักพัฒนา (ซอร์สโค้ดอยู่ในโฟลเดอร์ src ต้นฉบับคู่มือนี้อยู่ใน docs)</td></tr>
+    <tr><td><span class="file">LICENSE</span></td><td>สัญญาอนุญาตแบบ MIT</td></tr>
+  </table>
+</section>
+
+</body>
+</html>
