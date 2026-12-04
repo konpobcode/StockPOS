@@ -6,7 +6,7 @@ cd /d "%~dp0"
 set "HOST=0.0.0.0"
 set "BUN=%USERPROFILE%\.bun\bin\bun.exe"
 if not exist "%BUN%" set "BUN=bun"
-call "%BUN%" --version >/dev/null 2>/dev/null || goto nobun
+call "%BUN%" --version >nul 2>nul || goto nobun
 if not exist node_modules call "%BUN%" install
 call "%BUN%" run --silent start
 pause
